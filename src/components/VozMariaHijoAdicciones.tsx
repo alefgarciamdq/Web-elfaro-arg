@@ -16,6 +16,7 @@ import { Head } from 'vite-react-ssg';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import JsonLd from './JsonLd';
 import { trackWhatsAppClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 const CLOUDINARY_CLOUD_NAME = 'dwv5ehc6e';
 const WHATSAPP_URL = 'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20en%20El%20Faro.';
@@ -152,22 +153,22 @@ export default function VozMariaHijoAdicciones() {
           name="description"
           content="María cuenta cómo vivió el consumo problemático de su hijo Lucas y por qué pedir ayuda para ella también cambió el proceso. El Faro, Mar del Plata."
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/voces/maria-hijo-adicciones-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/voces/maria-hijo-adicciones-mar-del-plata`} />
         <meta property="og:title" content="Mi hijo tiene problemas de adicciones: la historia de María | El Faro" />
         <meta
           property="og:description"
           content="María cuenta cómo vivió el consumo problemático de su hijo Lucas y por qué pedir ayuda para ella también cambió el proceso. El Faro, Mar del Plata."
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/voces/maria-hijo-adicciones-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/voces/maria-hijo-adicciones-mar-del-plata`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/voces/maria/maria-01-apertura-mar-del-plata.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/voces/maria/maria-01-apertura-mar-del-plata.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Mi hijo tiene problemas de adicciones: la historia de María | El Faro" />
         <meta
           name="twitter:description"
           content="María cuenta cómo vivió el consumo problemático de su hijo Lucas y por qué pedir ayuda para ella también cambió el proceso. El Faro, Mar del Plata."
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/voces/maria/maria-01-apertura-mar-del-plata.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/voces/maria/maria-01-apertura-mar-del-plata.jpg`} />
       </Head>
 
       <JsonLd data={{
@@ -178,19 +179,19 @@ export default function VozMariaHijoAdicciones() {
             "@type": "ListItem",
             "position": 1,
             "name": "Inicio",
-            "item": "https://programaelfaro.com.ar"
+            "item": SITE_URL
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Las Voces del Faro",
-            "item": "https://programaelfaro.com.ar/voces"
+            "item": `${SITE_URL}/voces`
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "La historia de María",
-            "item": "https://programaelfaro.com.ar/voces/maria-hijo-adicciones-mar-del-plata"
+            "item": `${SITE_URL}/voces/maria-hijo-adicciones-mar-del-plata`
           }
         ]
       }} />
@@ -201,8 +202,8 @@ export default function VozMariaHijoAdicciones() {
         "headline": "Mi hijo consumía y yo ya no sabía cómo ayudarlo",
         "description": "María cuenta cómo vivió el consumo problemático de su hijo Lucas y por qué pedir ayuda para ella también cambió el proceso. El Faro, Mar del Plata.",
         "inLanguage": "es-AR",
-        "mainEntityOfPage": "https://programaelfaro.com.ar/voces/maria-hijo-adicciones-mar-del-plata",
-        "image": "https://programaelfaro.com.ar/voces/maria/maria-01-apertura-mar-del-plata.jpg",
+        "mainEntityOfPage": `${SITE_URL}/voces/maria-hijo-adicciones-mar-del-plata`,
+        "image": `${SITE_URL}/voces/maria/maria-01-apertura-mar-del-plata.jpg`,
         "author": {
           "@type": "Person",
           "name": "María"
@@ -210,7 +211,7 @@ export default function VozMariaHijoAdicciones() {
         "publisher": {
           "@type": "Organization",
           "name": "El Faro",
-          "url": "https://programaelfaro.com.ar"
+          "url": SITE_URL
         }
       }} />
 

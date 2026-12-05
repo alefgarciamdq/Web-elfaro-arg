@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Clock, Compass } from 'lucide-react';
 import { Head } from 'vite-react-ssg';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import JsonLd from './JsonLd';
+import { SITE_URL } from '../config/site';
 
 interface PublishedArticle {
   id: string;
@@ -73,22 +74,22 @@ export default function LecturasHub() {
           name="description" 
           content="Ensayos, pautas clínicas y reflexiones sobre consumos problemáticos, adicciones y vínculos familiares. Lecturas del Faro, desde Mar del Plata." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/lecturas" />
+        <link rel="canonical" href={`${SITE_URL}/lecturas`} />
         <meta property="og:title" content="Lecturas del Faro | Ideas, salud mental y adicciones | El Faro" />
         <meta 
           property="og:description" 
           content="Ensayos, pautas clínicas y reflexiones sobre consumos problemáticos, adicciones y vínculos familiares. Lecturas del Faro, desde Mar del Plata." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/lecturas" />
+        <meta property="og:url" content={`${SITE_URL}/lecturas`} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Lecturas del Faro | Ideas, salud mental y adicciones | El Faro" />
         <meta 
           name="twitter:description" 
           content="Ensayos, pautas clínicas y reflexiones sobre consumos problemáticos, adicciones y vínculos familiares. Lecturas del Faro, desde Mar del Plata." 
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg`} />
       </Head>
 
       <JsonLd data={{
@@ -99,13 +100,13 @@ export default function LecturasHub() {
             "@type": "ListItem",
             "position": 1,
             "name": "Inicio",
-            "item": "https://programaelfaro.com.ar"
+            "item": SITE_URL
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Lecturas del Faro",
-            "item": "https://programaelfaro.com.ar/lecturas"
+            "item": `${SITE_URL}/lecturas`
           }
         ]
       }} />
@@ -115,18 +116,18 @@ export default function LecturasHub() {
         "@type": "CollectionPage",
         "name": "Lecturas del Faro",
         "description": "Ensayos, pautas clínicas y reflexiones sobre consumos problemáticos, adicciones y vínculos familiares. Lecturas del Faro, desde Mar del Plata.",
-        "url": "https://programaelfaro.com.ar/lecturas",
+        "url": `${SITE_URL}/lecturas`,
         "publisher": {
           "@type": "Organization",
           "name": "El Faro Argentina",
-          "url": "https://programaelfaro.com.ar"
+          "url": SITE_URL
         },
         "mainEntity": {
           "@type": "ItemList",
           "itemListElement": PUBLISHED_ARTICLES.map((article, index) => ({
             "@type": "ListItem",
             "position": index + 1,
-            "url": `https://programaelfaro.com.ar${article.slug}`,
+            "url": `${SITE_URL}${article.slug}`,
             "name": article.title
           }))
         }

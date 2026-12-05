@@ -16,6 +16,7 @@ import FAQBlock from './FAQBlock';
 import { trackWhatsAppClick, trackPhoneClick, trackCtaClick } from '../utils/telemetry';
 import { fadeUp, staggerContainer, viewportConfig } from '../utils/animations';
 import { FAQ, Situacion } from '../types';
+import { SITE_URL } from '../config/site';
 
 function StatCounter({ 
   value, 
@@ -114,13 +115,13 @@ export default function AdiccionesMarDelPlata() {
           name="description" 
           content="Orientación y tratamiento en adicciones y consumos problemáticos en Mar del Plata. Abordaje humanista, ambulatorio y familiar. Más de 30 años de experiencia comunitaria." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/adicciones-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/adicciones-mar-del-plata`} />
         <meta property="og:title" content="Tratamiento de adicciones en Mar del Plata · El Faro Argentina" />
         <meta 
           property="og:description" 
           content="Orientación y tratamiento en adicciones y consumos problemáticos en Mar del Plata. Abordaje humanista, ambulatorio y familiar sin internación." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/adicciones-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/adicciones-mar-del-plata`} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/mifaro/hero-hombre-faro-atlantico" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -141,22 +142,22 @@ export default function AdiccionesMarDelPlata() {
         "provider": {
           "@type": "Organization",
           "name": "El Faro Argentina",
-          "url": "https://programaelfaro.com.ar",
+          "url": SITE_URL,
           "telephone": "+54 223 4921953"
         },
         "areaServed": {
           "@type": "City",
           "name": "Mar del Plata"
         },
-        "url": "https://programaelfaro.com.ar/adicciones-mar-del-plata"
+        "url": `${SITE_URL}/adicciones-mar-del-plata`
       }} />
 
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://programaelfaro.com.ar" },
-          { "@type": "ListItem", "position": 2, "name": "Adicciones en Mar del Plata", "item": "https://programaelfaro.com.ar/adicciones-mar-del-plata" }
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Adicciones en Mar del Plata", "item": `${SITE_URL}/adicciones-mar-del-plata` }
         ]
       }} />
 

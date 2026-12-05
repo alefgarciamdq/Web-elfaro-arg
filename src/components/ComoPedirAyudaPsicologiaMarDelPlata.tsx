@@ -23,6 +23,7 @@ import { Head } from 'vite-react-ssg';
 import JsonLd from './JsonLd';
 import { trackCtaClick, trackWhatsAppClick, trackPhoneClick } from '../utils/telemetry';
 import { fadeUp, staggerContainer, viewportConfig } from '../utils/animations';
+import { SITE_URL } from '../config/site';
 
 export default function ComoPedirAyudaPsicologiaMarDelPlata() {
   const senales = [
@@ -75,13 +76,13 @@ export default function ComoPedirAyudaPsicologiaMarDelPlata() {
           name="description" 
           content="No hace falta esperar a una crisis ni tener un diagnóstico para consultar. Orientación psicológica, salud mental y acompañamiento en Mar del Plata." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/como-pedir-ayuda-psicologia-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/como-pedir-ayuda-psicologia-mar-del-plata`} />
         <meta property="og:title" content="Cuándo pedir ayuda psicológica en Mar del Plata · El Faro Argentina" />
         <meta 
           property="og:description" 
           content="No hace falta tener un diagnóstico ni esperar a una crisis para dar el primer paso. Orientación psicológica y salud mental en Mar del Plata." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/como-pedir-ayuda-psicologia-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/como-pedir-ayuda-psicologia-mar-del-plata`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Cuándo pedir ayuda psicológica en Mar del Plata · El Faro Argentina" />
@@ -100,22 +101,22 @@ export default function ComoPedirAyudaPsicologiaMarDelPlata() {
         "provider": {
           "@type": "Organization",
           "name": "El Faro Argentina",
-          "url": "https://programaelfaro.com.ar",
+          "url": SITE_URL,
           "telephone": "+54 223 4921953"
         },
         "areaServed": {
           "@type": "City",
           "name": "Mar del Plata"
         },
-        "url": "https://programaelfaro.com.ar/como-pedir-ayuda-psicologia-mar-del-plata"
+        "url": `${SITE_URL}/como-pedir-ayuda-psicologia-mar-del-plata`
       }} />
 
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://programaelfaro.com.ar" },
-          { "@type": "ListItem", "position": 2, "name": "Cuándo pedir ayuda", "item": "https://programaelfaro.com.ar/como-pedir-ayuda-psicologia-mar-del-plata" }
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Cuándo pedir ayuda", "item": `${SITE_URL}/como-pedir-ayuda-psicologia-mar-del-plata` }
         ]
       }} />
 

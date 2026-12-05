@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Head } from 'vite-react-ssg';
+import { SITE_URL } from '../config/site';
 
 export default function Privacidad() {
   return (
@@ -33,7 +34,7 @@ export default function Privacidad() {
               <li><strong className="font-medium text-[#F6F2EA]">Sede de atención:</strong> Garay 2073, Mar del Plata, Provincia de Buenos Aires</li>
               <li><strong className="font-medium text-[#F6F2EA]">Correo institucional para privacidad:</strong> <a href="mailto:info@mifaro.org" className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">info@mifaro.org</a></li>
               <li><strong className="font-medium text-[#F6F2EA]">Teléfono de contacto:</strong> +54 9 223 560 7009</li>
-              <li><strong className="font-medium text-[#F6F2EA]">Sitio web:</strong> <a href="https://programaelfaro.com.ar" className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">programaelfaro.com.ar</a></li>
+              <li><strong className="font-medium text-[#F6F2EA]">Sitio web:</strong> <a href={SITE_URL} className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">mifaro.ar</a></li>
             </ul>
           </section>
 

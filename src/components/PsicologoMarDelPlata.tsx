@@ -14,6 +14,7 @@ import {
 import { Head } from 'vite-react-ssg';
 import JsonLd from './JsonLd';
 import { trackWhatsAppClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 const WHATSAPP_URL = 'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20en%20El%20Faro.';
 const PHONE_DISPLAY = '+54 223 492 1953';
@@ -66,13 +67,13 @@ export default function PsicologoMarDelPlata() {
         "@type": "ListItem",
         "position": 1,
         "name": "Inicio",
-        "item": "https://programaelfaro.com.ar"
+        "item": SITE_URL
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Psicología en Mar del Plata",
-        "item": "https://programaelfaro.com.ar/psicologo-mar-del-plata"
+        "item": `${SITE_URL}/psicologo-mar-del-plata`
       }
     ]
   };
@@ -82,11 +83,11 @@ export default function PsicologoMarDelPlata() {
     "@type": "MedicalWebPage",
     "name": "Psicólogo en Mar del Plata | Psicoterapia y salud mental | El Faro",
     "description": "Atención psicológica, psicoterapia individual, familiar y grupal en Mar del Plata. Un espacio profesional y humano cuando la vida sigue pero cuesta sostenerla solo.",
-    "url": "https://programaelfaro.com.ar/psicologo-mar-del-plata",
+    "url": `${SITE_URL}/psicologo-mar-del-plata`,
     "publisher": {
       "@type": "Organization",
       "name": "El Faro Argentina",
-      "url": "https://programaelfaro.com.ar",
+      "url": SITE_URL,
       "logo": {
         "@type": "ImageObject",
         "url": "https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830147/mifaro/IMG-0990_mgVHpGR8.jpg"
@@ -99,7 +100,7 @@ export default function PsicologoMarDelPlata() {
     "@type": "MedicalBusiness",
     "name": "El Faro Argentina · Espacio de Psicoterapia y Salud Mental",
     "legalName": "Asociación Civil Arco Baleno",
-    "url": "https://programaelfaro.com.ar/psicologo-mar-del-plata",
+    "url": `${SITE_URL}/psicologo-mar-del-plata`,
     "telephone": "+54 223 4921953",
     "image": "https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830147/mifaro/IMG-0990_mgVHpGR8.jpg",
     "address": {
@@ -132,7 +133,7 @@ export default function PsicologoMarDelPlata() {
           name="description" 
           content="Atención psicológica, psicoterapia individual, familiar y grupal en Mar del Plata. Un espacio profesional y humano cuando la vida sigue pero cuesta sostenerla solo." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/psicologo-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/psicologo-mar-del-plata`} />
         
         {/* Open Graph */}
         <meta property="og:title" content="Psicólogo en Mar del Plata | Psicoterapia y salud mental | El Faro" />
@@ -140,7 +141,7 @@ export default function PsicologoMarDelPlata() {
           property="og:description" 
           content="Atención psicológica, psicoterapia individual, familiar y grupal en Mar del Plata. Un espacio profesional y humano cuando la vida sigue pero cuesta sostenerla solo." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/psicologo-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/psicologo-mar-del-plata`} />
         <meta property="og:type" content="website" />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830079/mifaro/Psicologo-valencia_Dz99zD14.jpg" />
         

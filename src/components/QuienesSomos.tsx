@@ -5,6 +5,7 @@ import { Head } from 'vite-react-ssg';
 import { trackWhatsAppClick, trackPhoneClick } from '../utils/telemetry';
 import { fadeUp, staggerContainer, viewportConfig } from '../utils/animations';
 import JsonLd from './JsonLd';
+import { SITE_URL } from '../config/site';
 
 export default function QuienesSomos() {
   const team = [
@@ -213,11 +214,11 @@ export default function QuienesSomos() {
       <Head>
         <title>Quiénes lo hacemos | El Faro Argentina</title>
         <meta name="description" content="Conocé al equipo y la red profesional de El Faro Argentina. Más de 30 años de trabajo en salud mental, adicciones, vínculos y familias." />
-        <link rel="canonical" href="https://programaelfaro.com.ar/quienes-lo-hacemos" />
+        <link rel="canonical" href={`${SITE_URL}/quienes-lo-hacemos`} />
         <meta property="og:title" content="Quiénes lo hacemos | El Faro Argentina" />
         <meta property="og:description" content="Conocé al equipo y la red profesional de El Faro Argentina. Más de 30 años de trabajo en salud mental, adicciones, vínculos y familias." />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830091/mifaro/file_000000009108720a82938bdcbe45a897_2_LswM4gxq.jpg" />
-        <meta property="og:url" content="https://programaelfaro.com.ar/quienes-lo-hacemos" />
+        <meta property="og:url" content={`${SITE_URL}/quienes-lo-hacemos`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Quiénes lo hacemos | El Faro Argentina" />
@@ -230,13 +231,13 @@ export default function QuienesSomos() {
         "@type": "AboutPage",
         "name": "Quiénes lo hacemos · El Faro Argentina",
         "description": "Equipo interdisciplinario y red profesional de El Faro Argentina en salud mental, adicciones y vínculos.",
-        "url": "https://programaelfaro.com.ar/quienes-lo-hacemos",
+        "url": `${SITE_URL}/quienes-lo-hacemos`,
         "mainEntity": {
           "@type": "Organization",
           "name": "El Faro Argentina",
           "legalName": "Asociación Civil Arco Baleno",
           "taxID": "30-68558066-3",
-          "url": "https://programaelfaro.com.ar/"
+          "url": `${SITE_URL}/`
         }
       }} />
 

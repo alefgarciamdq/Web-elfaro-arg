@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackFormSubmitSuccess, trackWhatsAppClick, trackPhoneClick } from '../utils/telemetry';
 import JsonLd from './JsonLd';
+import { SITE_URL } from '../config/site';
 
 export default function Contacto() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -82,11 +83,11 @@ export default function Contacto() {
       <Head>
         <title>Contacto · El Faro Argentina · Mar del Plata</title>
         <meta name="description" content="Escribinos o llamanos. Garay 2073, Mar del Plata, Argentina. Un primer encuentro sin compromiso para orientarte sobre qué tiene más sentido en tu situación." />
-        <link rel="canonical" href="https://programaelfaro.com.ar/contacto" />
+        <link rel="canonical" href={`${SITE_URL}/contacto`} />
         <meta property="og:title" content="Contacto · El Faro Argentina · Mar del Plata" />
         <meta property="og:description" content="Escribinos o llamanos en Mar del Plata. Un primer encuentro sin compromiso." />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830063/mifaro/Adicciones_valencia_4yK1z7PX.jpg" />
-        <meta property="og:url" content="https://programaelfaro.com.ar/contacto" />
+        <meta property="og:url" content={`${SITE_URL}/contacto`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contacto · El Faro Argentina" />
@@ -99,7 +100,7 @@ export default function Contacto() {
         "@type": "ContactPage",
         "name": "Contacto · El Faro Argentina",
         "description": "Canales de contacto y primera consulta en Mar del Plata. Atención presencial en Garay 2073 y atención online.",
-        "url": "https://programaelfaro.com.ar/contacto",
+        "url": `${SITE_URL}/contacto`,
         "mainEntity": {
           "@type": "Organization",
           "name": "El Faro Argentina",

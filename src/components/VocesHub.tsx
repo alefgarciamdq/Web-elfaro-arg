@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Clock, HeartHandshake, Camera } from 'lucide-reac
 import { Head } from 'vite-react-ssg';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import JsonLd from './JsonLd';
+import { SITE_URL } from '../config/site';
 
 interface VoiceStoryItem {
   id: string;
@@ -243,15 +244,15 @@ export default function VocesHub() {
           name="description" 
           content="Historias reales sobre adicciones, salud mental, familia y vínculos. Las Voces del Faro, desde Mar del Plata." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/voces" />
+        <link rel="canonical" href={`${SITE_URL}/voces`} />
         <meta property="og:title" content="Las Voces del Faro | Historias de salud mental y adicciones" />
         <meta 
           property="og:description" 
           content="Historias reales sobre adicciones, salud mental, familia y vínculos. Las Voces del Faro, desde Mar del Plata." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/voces" />
+        <meta property="og:url" content={`${SITE_URL}/voces`} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/voces/maria/maria-01-apertura-mar-del-plata.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/voces/maria/maria-01-apertura-mar-del-plata.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Las Voces del Faro | Historias de salud mental y adicciones" />
         <meta 
@@ -268,13 +269,13 @@ export default function VocesHub() {
             "@type": "ListItem",
             "position": 1,
             "name": "Inicio",
-            "item": "https://programaelfaro.com.ar"
+            "item": SITE_URL
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Las Voces del Faro",
-            "item": "https://programaelfaro.com.ar/voces"
+            "item": `${SITE_URL}/voces`
           }
         ]
       }} />
@@ -284,11 +285,11 @@ export default function VocesHub() {
         "@type": "CollectionPage",
         "name": "Las Voces del Faro",
         "description": "Historias reales sobre adicciones, salud mental, familia y vínculos. Las Voces del Faro, desde Mar del Plata.",
-        "url": "https://programaelfaro.com.ar/voces",
+        "url": `${SITE_URL}/voces`,
         "publisher": {
           "@type": "Organization",
           "name": "El Faro",
-          "url": "https://programaelfaro.com.ar"
+          "url": SITE_URL
         }
       }} />
 

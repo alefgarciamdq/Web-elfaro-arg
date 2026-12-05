@@ -2,7 +2,9 @@ import type { BlogImage } from '../data/blogPosts';
 
 const CLOUD_NAME = 'dwv5ehc6e';
 const CLOUDINARY_BASE = `https://res.cloudinary.com/${CLOUD_NAME}/image/upload`;
-const WEBSITE_ORIGIN = 'https://mifaro.es';
+import { SITE_URL } from '../config/site';
+
+const WEBSITE_ORIGIN = SITE_URL;
 
 // Interfaz mínima compatible con BlogPost y BlogPostMeta
 export interface BlogPostCompatibleImage {

@@ -15,6 +15,7 @@ import { Head } from 'vite-react-ssg';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import JsonLd from './JsonLd';
 import { trackWhatsAppClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 const WHATSAPP_URL = 'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20en%20El%20Faro.';
 
@@ -144,22 +145,22 @@ export default function VozCarlosHijaAdicciones() {
           name="description"
           content="Lucía había empezado a consumir a los 16. Al momento de este relato, tenía 42. Veintiséis años de búsqueda, dolor y amor de un padre que aprendió a mirarse. Las Voces del Faro Mar del Plata."
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/voces/carlos-hija-adicciones-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/voces/carlos-hija-adicciones-mar-del-plata`} />
         <meta property="og:title" content="Acompañar a un hijo con adicciones: la historia de Carlos y Lucía | El Faro" />
         <meta
           property="og:description"
           content="Lucía había empezado a consumir a los 16. Al momento de este relato, tenía 42. Veintiséis años de búsqueda, dolor y amor de un padre que aprendió a mirarse. Las Voces del Faro Mar del Plata."
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/voces/carlos-hija-adicciones-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/voces/carlos-hija-adicciones-mar-del-plata`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/voces/carlos/carlos-01-apertura-mar-del-plata.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/voces/carlos/carlos-01-apertura-mar-del-plata.jpg`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Acompañar a un hijo con adicciones: la historia de Carlos y Lucía | El Faro" />
         <meta
           name="twitter:description"
           content="Lucía había empezado a consumir a los 16. Al momento de este relato, tenía 42. Veintiséis años de búsqueda, dolor y amor de un padre que aprendió a mirarse. Las Voces del Faro Mar del Plata."
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/voces/carlos/carlos-01-apertura-mar-del-plata.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/voces/carlos/carlos-01-apertura-mar-del-plata.jpg`} />
       </Head>
 
       <JsonLd data={{
@@ -170,19 +171,19 @@ export default function VozCarlosHijaAdicciones() {
             "@type": "ListItem",
             "position": 1,
             "name": "Inicio",
-            "item": "https://programaelfaro.com.ar"
+            "item": SITE_URL
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Las Voces del Faro",
-            "item": "https://programaelfaro.com.ar/voces"
+            "item": `${SITE_URL}/voces`
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "La historia de Carlos",
-            "item": "https://programaelfaro.com.ar/voces/carlos-hija-adicciones-mar-del-plata"
+            "item": `${SITE_URL}/voces/carlos-hija-adicciones-mar-del-plata`
           }
         ]
       }} />
@@ -192,9 +193,9 @@ export default function VozCarlosHijaAdicciones() {
         "@type": "Article",
         "headline": "«Lucía me ayudó tanto.»",
         "description": "Durante años Carlos creyó que era él quien tenía que ayudar a su hija. Con el tiempo descubrió que acompañarla también lo estaba cambiando a él.",
-        "image": "https://programaelfaro.com.ar/voces/carlos/carlos-01-apertura-mar-del-plata.jpg",
+        "image": `${SITE_URL}/voces/carlos/carlos-01-apertura-mar-del-plata.jpg`,
         "inLanguage": "es-AR",
-        "mainEntityOfPage": "https://programaelfaro.com.ar/voces/carlos-hija-adicciones-mar-del-plata",
+        "mainEntityOfPage": `${SITE_URL}/voces/carlos-hija-adicciones-mar-del-plata`,
         "author": {
           "@type": "Person",
           "name": "Carlos"
@@ -202,7 +203,7 @@ export default function VozCarlosHijaAdicciones() {
         "publisher": {
           "@type": "Organization",
           "name": "El Faro",
-          "url": "https://programaelfaro.com.ar"
+          "url": SITE_URL
         }
       }} />
 

@@ -5,6 +5,7 @@ import { Head } from 'vite-react-ssg';
 import JsonLd from './JsonLd';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackWhatsAppClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 export default function Asociacion() {
   return (
@@ -12,10 +13,10 @@ export default function Asociacion() {
       <Head>
         <title>Historia y Origen Asociativo · El Faro Argentina (Mar del Plata)</title>
         <meta name="description" content="El origen comunitario de El Faro en Mar del Plata. Desde 1993, un modelo no-residencial centrado en la comunidad, la persona y el vínculo." />
-        <link rel="canonical" href="https://programaelfaro.com.ar/asociacion" />
+        <link rel="canonical" href={`${SITE_URL}/asociacion`} />
         <meta property="og:title" content="Historia y Origen Asociativo · El Faro Argentina (Mar del Plata)" />
         <meta property="og:description" content="El origen comunitario de El Faro en Mar del Plata. Desde 1993, un modelo no-residencial centrado en la comunidad, la persona y el vínculo." />
-        <meta property="og:url" content="https://programaelfaro.com.ar/asociacion" />
+        <meta property="og:url" content={`${SITE_URL}/asociacion`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Historia y Origen Asociativo · El Faro Argentina" />
@@ -29,7 +30,7 @@ export default function Asociacion() {
         "legalName": "Asociación Civil Arco Baleno",
         "taxID": "30-68558066-3",
         "description": "Entidad civil sin fines de lucro titular de El Faro en Mar del Plata. Modelo comunitario no-residencial de acompañamiento emocional y consumos problemáticos.",
-        "url": "https://programaelfaro.com.ar/asociacion",
+        "url": `${SITE_URL}/asociacion`,
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Alvarado 3001",

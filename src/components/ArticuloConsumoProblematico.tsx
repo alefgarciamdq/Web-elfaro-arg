@@ -18,6 +18,7 @@ import '@fontsource/cormorant-garamond/latin-300.css';
 import JsonLd from './JsonLd';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackWhatsAppClick, trackPhoneClick, trackCtaClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 const WHATSAPP_URL = 'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20en%20El%20Faro.';
 const PHONE_NUMBER = '+542234921953';
@@ -28,11 +29,11 @@ export default function ArticuloConsumoProblematico() {
     "@type": "Article",
     "headline": "¿Cómo saber cuándo un consumo se volvió problemático?",
     "description": "Señales para entender cuándo un consumo empieza a volverse problemático, qué lugar ocupa en la vida cotidiana y cuándo puede ser momento de pedir ayuda.",
-    "image": "https://programaelfaro.com.ar/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg",
+    "image": `${SITE_URL}/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg`,
     "author": {
       "@type": "Organization",
       "name": "Equipo Terapéutico El Faro Mar del Plata",
-      "url": "https://programaelfaro.com.ar"
+      "url": SITE_URL
     },
     "publisher": {
       "@type": "Organization",
@@ -46,7 +47,7 @@ export default function ArticuloConsumoProblematico() {
     "dateModified": "2026-09-18",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://programaelfaro.com.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico"
+      "@id": `${SITE_URL}/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico`
     }
   };
 
@@ -58,19 +59,19 @@ export default function ArticuloConsumoProblematico() {
         "@type": "ListItem",
         "position": 1,
         "name": "Inicio",
-        "item": "https://programaelfaro.com.ar"
+        "item": SITE_URL
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Lecturas del Faro",
-        "item": "https://programaelfaro.com.ar/lecturas"
+        "item": `${SITE_URL}/lecturas`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "¿Cómo saber cuándo un consumo se volvió problemático?",
-        "item": "https://programaelfaro.com.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico"
+        "item": `${SITE_URL}/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico`
       }
     ]
   };
@@ -83,7 +84,7 @@ export default function ArticuloConsumoProblematico() {
           name="description" 
           content="Señales para entender cuándo un consumo empieza a volverse problemático, qué lugar ocupa en la vida cotidiana y cuándo puede ser momento de pedir ayuda." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico" />
+        <link rel="canonical" href={`${SITE_URL}/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico`} />
         
         {/* Open Graph */}
         <meta property="og:title" content="Cómo saber si un consumo es problemático | El Faro Mar del Plata" />
@@ -91,9 +92,9 @@ export default function ArticuloConsumoProblematico() {
           property="og:description" 
           content="Señales para entender cuándo un consumo empieza a volverse problemático, qué lugar ocupa en la vida cotidiana y cuándo puede ser momento de pedir ayuda." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico" />
+        <meta property="og:url" content={`${SITE_URL}/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg`} />
         <meta property="og:image:alt" content="Hombre caminando por la costa de Mar del Plata, imagen editorial sobre consumos problemáticos" />
         
         {/* Twitter */}
@@ -103,7 +104,7 @@ export default function ArticuloConsumoProblematico() {
           name="twitter:description" 
           content="Señales para entender cuándo un consumo empieza a volverse problemático, qué lugar ocupa en la vida cotidiana y cuándo puede ser momento de pedir ayuda." 
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/lecturas/consumo-problematico-mar-del-plata-eleccion.jpg`} />
         <link rel="preload" as="image" href="/lecturas/consumo-problematico-mar-del-plata-eleccion.webp" type="image/webp" fetchPriority="high" />
       </Head>
 

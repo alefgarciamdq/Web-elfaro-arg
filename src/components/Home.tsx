@@ -10,6 +10,7 @@ import LecturasDelFaro from './LecturasDelFaro';
 import AnimatedStepLoop from './guide/AnimatedStepLoop';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackWhatsAppClick, trackPhoneClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 export default function Home() {
   return (
@@ -20,14 +21,14 @@ export default function Home() {
         <meta property="og:title" content="El Faro | Tratamiento de adicciones y salud mental en Mar del Plata" />
         <meta property="og:description" content="Más de treinta años de trabajo con personas, familias y comunidad frente a consumos problemáticos y malestar emocional." />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/mifaro/hero-hombre-faro-atlantico" />
-        <meta property="og:url" content="https://programaelfaro.com.ar/" />
+        <meta property="og:url" content={`${SITE_URL}/`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="El Faro | Tratamiento de adicciones y salud mental en Mar del Plata" />
         <meta name="twitter:description" content="Tratamiento ambulatorio, salud mental y trabajo con familias desde 1993." />
         <meta name="twitter:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/mifaro/hero-hombre-faro-atlantico" />
-        <link rel="canonical" href="https://programaelfaro.com.ar/" />
-        <link rel="alternate" hrefLang="es-AR" href="https://programaelfaro.com.ar/" />
+        <link rel="canonical" href={`${SITE_URL}/`} />
+        <link rel="alternate" hrefLang="es-AR" href={`${SITE_URL}/`} />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="preload" as="image" href="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/mifaro/hero-hombre-faro-atlantico" fetchPriority="high" />
       </Head>
@@ -35,7 +36,7 @@ export default function Home() {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "El Faro Argentina",
-        "url": "https://programaelfaro.com.ar/"
+        "url": `${SITE_URL}/`
       }} />
       <JsonLd data={{
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@ export default function Home() {
         "name": "El Faro Argentina",
         "legalName": "Asociación Civil Arco Baleno",
         "taxID": "30-68558066-3",
-        "url": "https://programaelfaro.com.ar/",
+        "url": `${SITE_URL}/`,
         "logo": "https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830147/mifaro/IMG-0990_mgVHpGR8.jpg",
         "description": "Centro de orientación, acompañamiento humanista y dispositivos no-residenciales en adicciones y salud mental en Mar del Plata, Argentina.",
         "address": {
@@ -83,7 +84,7 @@ export default function Home() {
         "legalName": "Asociación Civil Arco Baleno",
         "taxID": "30-68558066-3",
         "description": "Dispositivos no-residenciales, centro de día, mediodía, psicoterapia individual, familiar y talleres en Mar del Plata.",
-        "url": "https://programaelfaro.com.ar/",
+        "url": `${SITE_URL}/`,
         "telephone": "+542234921953",
         "address": {
           "@type": "PostalAddress",

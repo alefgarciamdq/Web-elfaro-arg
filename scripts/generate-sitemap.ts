@@ -1,7 +1,9 @@
 import fs from 'fs';
 import path from 'path';
 
-const BASE_URL = 'https://programaelfaro.com.ar';
+import { SITE_URL } from '../src/config/site';
+
+const BASE_URL = SITE_URL;
 
 const staticPages = [
   { url: '/', priority: '1.0', changefreq: 'weekly' },

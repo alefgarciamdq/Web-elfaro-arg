@@ -23,6 +23,7 @@ import FAQBlock from './FAQBlock';
 import { trackWhatsAppClick, trackPhoneClick, trackCtaClick } from '../utils/telemetry';
 import { fadeUp, staggerContainer, viewportConfig } from '../utils/animations';
 import { FAQ } from '../types';
+import { SITE_URL } from '../config/site';
 
 export default function TerapiaMarDelPlata() {
   const situacionesPareja = [
@@ -150,22 +151,22 @@ export default function TerapiaMarDelPlata() {
           name="description" 
           content="Terapia familiar y de pareja en Mar del Plata. Trabajo profesional sobre vínculos, comunicación, conflictos, límites, crianza y crisis familiares o de pareja." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/terapia-mar-del-plata" />
+        <link rel="canonical" href={`${SITE_URL}/terapia-mar-del-plata`} />
         <meta property="og:title" content="Terapia familiar y de pareja en Mar del Plata | El Faro" />
         <meta 
           property="og:description" 
           content="Terapia familiar y de pareja en Mar del Plata. Trabajo profesional sobre vínculos, comunicación, conflictos, límites, crianza y crisis familiares o de pareja." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/terapia-mar-del-plata" />
+        <meta property="og:url" content={`${SITE_URL}/terapia-mar-del-plata`} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/favicon.png" />
+        <meta property="og:image" content={`${SITE_URL}/favicon.png`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Terapia familiar y de pareja en Mar del Plata | El Faro" />
         <meta 
           name="twitter:description" 
           content="Terapia familiar y de pareja en Mar del Plata. Trabajo profesional sobre vínculos, comunicación, conflictos, límites, crianza y crisis familiares o de pareja." 
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/favicon.png" />
+        <meta name="twitter:image" content={`${SITE_URL}/favicon.png`} />
       </Head>
 
       <JsonLd data={{
@@ -177,22 +178,22 @@ export default function TerapiaMarDelPlata() {
         "provider": {
           "@type": "Organization",
           "name": "El Faro Argentina",
-          "url": "https://programaelfaro.com.ar",
+          "url": SITE_URL,
           "telephone": "+54 223 4921953"
         },
         "areaServed": {
           "@type": "City",
           "name": "Mar del Plata"
         },
-        "url": "https://programaelfaro.com.ar/terapia-mar-del-plata"
+        "url": `${SITE_URL}/terapia-mar-del-plata`
       }} />
 
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://programaelfaro.com.ar" },
-          { "@type": "ListItem", "position": 2, "name": "Terapia familiar y de pareja en Mar del Plata", "item": "https://programaelfaro.com.ar/terapia-mar-del-plata" }
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Terapia familiar y de pareja en Mar del Plata", "item": `${SITE_URL}/terapia-mar-del-plata` }
         ]
       }} />
 

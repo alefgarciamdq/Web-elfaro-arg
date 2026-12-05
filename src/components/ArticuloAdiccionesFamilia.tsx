@@ -13,6 +13,7 @@ import '@fontsource/cormorant-garamond/latin-700.css';
 import JsonLd from './JsonLd';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackWhatsAppClick, trackCtaClick } from '../utils/telemetry';
+import { SITE_URL } from '../config/site';
 
 const WHATSAPP_URL = 'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20en%20El%20Faro.';
 
@@ -1277,11 +1278,11 @@ export default function ArticuloAdiccionesFamilia() {
     "@type": "Article",
     "headline": "Cuando las adicciones terminan organizando la vida de toda una familia",
     "description": "Cómo una adicción puede modificar vínculos, decisiones y rutinas de toda una familia, y por qué la familia también puede pedir ayuda.",
-    "image": "https://programaelfaro.com.ar/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg",
+    "image": `${SITE_URL}/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg`,
     "author": {
       "@type": "Organization",
       "name": "Equipo Terapéutico El Faro Mar del Plata",
-      "url": "https://programaelfaro.com.ar"
+      "url": SITE_URL
     },
     "publisher": {
       "@type": "Organization",
@@ -1295,7 +1296,7 @@ export default function ArticuloAdiccionesFamilia() {
     "dateModified": "2026-09-20",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://programaelfaro.com.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar"
+      "@id": `${SITE_URL}/lecturas/cuando-las-adicciones-organizan-la-vida-familiar`
     }
   };
 
@@ -1307,19 +1308,19 @@ export default function ArticuloAdiccionesFamilia() {
         "@type": "ListItem",
         "position": 1,
         "name": "Inicio",
-        "item": "https://programaelfaro.com.ar"
+        "item": SITE_URL
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Lecturas del Faro",
-        "item": "https://programaelfaro.com.ar/lecturas"
+        "item": `${SITE_URL}/lecturas`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Cuando las adicciones terminan organizando la vida de toda una familia",
-        "item": "https://programaelfaro.com.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar"
+        "item": `${SITE_URL}/lecturas/cuando-las-adicciones-organizan-la-vida-familiar`
       }
     ]
   };
@@ -1332,7 +1333,7 @@ export default function ArticuloAdiccionesFamilia() {
           name="description" 
           content="Cómo una adicción puede modificar vínculos, decisiones y rutinas de toda una familia, y por qué la familia también puede pedir ayuda." 
         />
-        <link rel="canonical" href="https://programaelfaro.com.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar" />
+        <link rel="canonical" href={`${SITE_URL}/lecturas/cuando-las-adicciones-organizan-la-vida-familiar`} />
         
         <style>{`
           @media (prefers-reduced-motion: reduce) {
@@ -1350,9 +1351,9 @@ export default function ArticuloAdiccionesFamilia() {
           property="og:description" 
           content="Cómo una adicción puede modificar vínculos, decisiones y rutinas de toda una familia, y por qué la familia también puede pedir ayuda." 
         />
-        <meta property="og:url" content="https://programaelfaro.com.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar" />
+        <meta property="og:url" content={`${SITE_URL}/lecturas/cuando-las-adicciones-organizan-la-vida-familiar`} />
         <meta property="og:type" content="article" />
-        <meta property="og:image" content="https://programaelfaro.com.ar/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg" />
+        <meta property="og:image" content={`${SITE_URL}/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg`} />
         <meta property="og:image:alt" content="Familia reunida alrededor de una mesa con una silla vacía, imagen editorial sobre adicciones y dinámicas familiares" />
         
         {/* Twitter */}
@@ -1362,7 +1363,7 @@ export default function ArticuloAdiccionesFamilia() {
           name="twitter:description" 
           content="Cómo una adicción puede modificar vínculos, decisiones y rutinas de toda una familia, y por qué la familia también puede pedir ayuda." 
         />
-        <meta name="twitter:image" content="https://programaelfaro.com.ar/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg" />
+        <meta name="twitter:image" content={`${SITE_URL}/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.jpg`} />
         <link rel="preload" as="image" href="/lecturas/adicciones-familia/adicciones-familia-silla-vacia-mar-del-plata.webp" type="image/webp" fetchPriority="high" />
       </Head>
 

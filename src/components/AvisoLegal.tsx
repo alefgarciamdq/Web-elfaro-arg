@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Head } from 'vite-react-ssg';
+import { SITE_URL } from '../config/site';
 
 export default function AvisoLegal() {
   return (
@@ -7,7 +8,7 @@ export default function AvisoLegal() {
       <Head>
         <title>Aviso Legal | El Faro Argentina</title>
         <meta name="robots" content="noindex, nofollow" />
-        <meta name="description" content="Aviso legal de El Faro Argentina. Información institucional, condiciones de uso y propiedad intelectual del sitio web programaelfaro.com.ar." />
+        <meta name="description" content="Aviso legal de El Faro Argentina. Información institucional, condiciones de uso y propiedad intelectual del sitio web mifaro.ar." />
       </Head>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -20,7 +21,7 @@ export default function AvisoLegal() {
           
           <section>
             <p className="text-lg sm:text-xl text-[#DDD8CD] leading-relaxed font-light">
-              El presente Aviso Legal regula el acceso, navegación y uso del sitio web oficial de El Faro (<a href="https://programaelfaro.com.ar" className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">programaelfaro.com.ar</a>), así como las responsabilidades derivadas de la utilización de sus contenidos.
+              El presente Aviso Legal regula el acceso, navegación y uso del sitio web oficial de El Faro (<a href={SITE_URL} className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">mifaro.ar</a>), así como las responsabilidades derivadas de la utilización de sus contenidos.
             </p>
           </section>
 
@@ -39,7 +40,7 @@ export default function AvisoLegal() {
               <li>Teléfono fijo institucional: +54 223 492 1953</li>
               <li>WhatsApp de consultas y orientación: +54 9 223 592 3790</li>
               <li>Contacto específico de privacidad y ejercicio de derechos: +54 9 223 560 7009</li>
-              <li>Sitio web: <a href="https://programaelfaro.com.ar" className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">programaelfaro.com.ar</a></li>
+              <li>Sitio web: <a href={SITE_URL} className="text-[#D4AF37] hover:text-[#F6F2EA] underline underline-offset-4 decoration-[#D4AF37]/50 hover:decoration-[#F6F2EA] transition-colors">mifaro.ar</a></li>
             </ul>
 
             <div className="mt-6 pt-5 border-t border-white/5 text-sm text-[#A8A49A]">

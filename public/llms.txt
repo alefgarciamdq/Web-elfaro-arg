@@ -10,7 +10,7 @@
 - **Trayectoria:** Más de 30 años de trabajo comunitario e interdisciplinario en Mar del Plata (desde 1993).
 - **Sede de atención presencial:** Garay 2073, Mar del Plata, Provincia de Buenos Aires, República Argentina.
 - **Domicilio legal:** Alvarado 3001, Mar del Plata, Provincia de Buenos Aires, República Argentina.
-- **Sitio web oficial:** https://programaelfaro.com.ar/
+- **Sitio web oficial:** https://mifaro.ar/
 
 ## Enfoque Terapéutico y Modelo de Atención
 
@@ -34,7 +34,7 @@ El Faro trabaja desde un modelo humanista, social y relacional:
 - **WhatsApp de consultas y orientación:** +54 9 223 592 3790
 - **Contacto de privacidad y ejercicio de derechos (Ley 25.326):** +54 9 223 560 7009
 - **Correo electrónico:** info@mifaro.org
-- **Formulario web:** https://programaelfaro.com.ar/contacto
+- **Formulario web:** https://mifaro.ar/contacto
 
 ## Presencia Internacional
 
@@ -45,25 +45,25 @@ El Faro mantiene una red de trabajo y presencia profesional en España:
 ## Estructura de URLs Públicas
 
 ### Servicios y Orientación en Mar del Plata
-- Inicio / Presentación: https://programaelfaro.com.ar/
-- Adicciones y consumos problemáticos: https://programaelfaro.com.ar/adicciones-mar-del-plata
-- Psicología y psicoterapia: https://programaelfaro.com.ar/psicologo-mar-del-plata
-- Terapia familiar y de pareja: https://programaelfaro.com.ar/terapia-mar-del-plata
-- Guía para dar el primer paso: https://programaelfaro.com.ar/como-pedir-ayuda-psicologia-mar-del-plata
-- Formulario y vías de contacto: https://programaelfaro.com.ar/contacto
+- Inicio / Presentación: https://mifaro.ar/
+- Adicciones y consumos problemáticos: https://mifaro.ar/adicciones-mar-del-plata
+- Psicología y psicoterapia: https://mifaro.ar/psicologo-mar-del-plata
+- Terapia familiar y de pareja: https://mifaro.ar/terapia-mar-del-plata
+- Guía para dar el primer paso: https://mifaro.ar/como-pedir-ayuda-psicologia-mar-del-plata
+- Formulario y vías de contacto: https://mifaro.ar/contacto
 
 ### Información Institucional
-- Asociación Civil Arco Baleno: https://programaelfaro.com.ar/asociacion
-- Nuestra historia (más de 30 años): https://programaelfaro.com.ar/historia
-- Quiénes lo hacemos (equipo y red profesional): https://programaelfaro.com.ar/quienes-lo-hacemos
+- Asociación Civil Arco Baleno: https://mifaro.ar/asociacion
+- Nuestra historia (más de 30 años): https://mifaro.ar/historia
+- Quiénes lo hacemos (equipo y red profesional): https://mifaro.ar/quienes-lo-hacemos
 
 ### Las Voces del Faro (Historias en primera persona)
-- Índice de testimonios: https://programaelfaro.com.ar/voces
-- Historia de María (acompañar a un hijo): https://programaelfaro.com.ar/voces/maria-hijo-adicciones-mar-del-plata
-- Historia de Andrés (consumo silencioso y rendimiento): https://programaelfaro.com.ar/voces/andres-adicciones-mar-del-plata
-- Historia de Carlos (aprender a mirarse como padre): https://programaelfaro.com.ar/voces/carlos-hija-adicciones-mar-del-plata
+- Índice de testimonios: https://mifaro.ar/voces
+- Historia de María (acompañar a un hijo): https://mifaro.ar/voces/maria-hijo-adicciones-mar-del-plata
+- Historia de Andrés (consumo silencioso y rendimiento): https://mifaro.ar/voces/andres-adicciones-mar-del-plata
+- Historia de Carlos (aprender a mirarse como padre): https://mifaro.ar/voces/carlos-hija-adicciones-mar-del-plata
 
 ### Lecturas del Faro (Divulgación clínica y vínculos)
-- Índice de lecturas: https://programaelfaro.com.ar/lecturas
-- Criterios sobre consumo problemático: https://programaelfaro.com.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico
-- Dinámica familiar y adicciones: https://programaelfaro.com.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar
+- Índice de lecturas: https://mifaro.ar/lecturas
+- Criterios sobre consumo problemático: https://mifaro.ar/lecturas/como-saber-cuando-un-consumo-se-volvio-problematico
+- Dinámica familiar y adicciones: https://mifaro.ar/lecturas/cuando-las-adicciones-organizan-la-vida-familiar

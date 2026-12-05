@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { fadeUp, viewportConfig } from '../utils/animations';
 import { trackPhoneClick } from '../utils/telemetry';
 import JsonLd from './JsonLd';
+import { SITE_URL } from '../config/site';
 
 export default function Historia() {
   return (
@@ -12,11 +13,11 @@ export default function Historia() {
       <Head>
         <title>Nuestra Historia · El Faro Argentina · Más de 30 años en Mar del Plata</title>
         <meta name="description" content="La historia de El Faro Argentina: nacidos en Mar del Plata en 1993. Más de 30 años acompañando a personas, parejas y familias en salud mental, adicciones y desarrollo humano." />
-        <link rel="canonical" href="https://programaelfaro.com.ar/historia" />
+        <link rel="canonical" href={`${SITE_URL}/historia`} />
         <meta property="og:title" content="Nuestra Historia · El Faro Argentina · Más de 30 años en Mar del Plata" />
         <meta property="og:description" content="La historia de El Faro Argentina: nacidos en Mar del Plata en 1993. Más de 30 años acompañando a personas, parejas y familias." />
         <meta property="og:image" content="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830162/mifaro/IMG-3803_rySbyr08.jpg" />
-        <meta property="og:url" content="https://programaelfaro.com.ar/historia" />
+        <meta property="og:url" content={`${SITE_URL}/historia`} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Nuestra Historia · El Faro Argentina" />
@@ -29,14 +30,14 @@ export default function Historia() {
         "@type": "AboutPage",
         "name": "Nuestra Historia · El Faro Argentina",
         "description": "Historia y trayectoria de más de 30 años en Mar del Plata acompañando en salud mental, adicciones y vínculos familiares desde 1993.",
-        "url": "https://programaelfaro.com.ar/historia",
+        "url": `${SITE_URL}/historia`,
         "mainEntity": {
           "@type": "Organization",
           "name": "El Faro Argentina",
           "legalName": "Asociación Civil Arco Baleno",
           "taxID": "30-68558066-3",
           "foundingDate": "1993",
-          "url": "https://programaelfaro.com.ar/"
+          "url": `${SITE_URL}/`
         }
       }} />
 

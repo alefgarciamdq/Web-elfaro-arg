@@ -6,4 +6,18 @@ coverage/
 *.log
 .env*
 !.env.example
-.vercel
+.claude/
+
+# Auditoría local y archivos de prueba
+google-chrome-stable_current_aarch64.rpm
+lighthouse-home-produccion.html
+lighthouse-home.html
+prueba-home.png
+tools/mifaro-auditor/reports/
+.aider*
+
+# Artefactos locales de desarrollo y auditoria
+.vite/
+scratch/
+tools/
+imagenes/

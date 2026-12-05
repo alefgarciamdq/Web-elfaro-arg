@@ -26,7 +26,7 @@ export default function CookieBanner() {
         <p className="text-sm font-light text-sand leading-relaxed">
           Utilizamos cookies técnicas necesarias para el funcionamiento del sitio.{' '}
           <a href="/cookies" className="underline hover:text-olive transition-colors">
-            Más información
+            Más información sobre cookies
           </a>
         </p>
         <div className="flex gap-3 shrink-0">

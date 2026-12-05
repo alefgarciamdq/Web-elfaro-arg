@@ -1,51 +1,153 @@
 import React from 'react';
 import { RouteObject } from 'react-router-dom';
 import App from './App';
-import Home from './components/Home';
-import HomeBento from './components/HomeBento';
-import EstructurasTratamiento from './components/EstructurasTratamiento';
-import Talleres from './components/Talleres';
-import Espana from './components/Espana';
-import Historia from './components/Historia';
-import QuienesSomos from './components/QuienesSomos';
-import Recursos from './components/Recursos';
-import BlogPost from './components/BlogPost';
-import Contacto from './components/Contacto';
-import AvisoLegal from './components/AvisoLegal';
-import Privacidad from './components/Privacidad';
-import Cookies from './components/Cookies';
-import NotFound from './components/NotFound';
-
-import { blogPosts } from './data/blogPosts';
 
 export const routes: RouteObject[] = [
   {
     path: '/',
     element: <App />,
     children: [
-      { index: true, element: <Home /> },
-      { path: 'estructuras-de-tratamiento', element: <EstructurasTratamiento /> },
-      { path: 'talleres', element: <Talleres /> },
-      { path: 'espana', element: <Espana /> },
-      { path: 'historia', element: <Historia /> },
-      { path: 'quienes-lo-hacemos', element: <QuienesSomos /> },
       {
-        path: 'recursos',
-        children: [
-          { index: true, element: <Recursos /> },
-          {
-            path: ':id',
-            element: <BlogPost />,
-            // @ts-ignore
-            getStaticPaths: () => blogPosts.map(post => post.id)
-          },
-        ]
+        index: true,
+        lazy: async () => {
+          const { default: Home } = await import('./components/Home');
+          return { Component: Home };
+        }
       },
-      { path: 'contacto', element: <Contacto /> },
-      { path: 'aviso-legal', element: <AvisoLegal /> },
-      { path: 'privacidad', element: <Privacidad /> },
-      { path: 'cookies', element: <Cookies /> },
-      { path: '*', element: <NotFound /> },
+      {
+        path: 'adicciones-mar-del-plata',
+        lazy: async () => {
+          const { default: AdiccionesMarDelPlata } = await import('./components/AdiccionesMarDelPlata');
+          return { Component: AdiccionesMarDelPlata };
+        }
+      },
+      {
+        path: 'psicologo-mar-del-plata',
+        lazy: async () => {
+          const { default: PsicologoMarDelPlata } = await import('./components/PsicologoMarDelPlata');
+          return { Component: PsicologoMarDelPlata };
+        }
+      },
+      {
+        path: 'como-pedir-ayuda-psicologia-mar-del-plata',
+        lazy: async () => {
+          const { default: ComoPedirAyudaPsicologiaMarDelPlata } = await import('./components/ComoPedirAyudaPsicologiaMarDelPlata');
+          return { Component: ComoPedirAyudaPsicologiaMarDelPlata };
+        }
+      },
+      {
+        path: 'terapia-mar-del-plata',
+        lazy: async () => {
+          const { default: TerapiaMarDelPlata } = await import('./components/TerapiaMarDelPlata');
+          return { Component: TerapiaMarDelPlata };
+        }
+      },
+      {
+        path: 'asociacion',
+        lazy: async () => {
+          const { default: Asociacion } = await import('./components/Asociacion');
+          return { Component: Asociacion };
+        }
+      },
+      {
+        path: 'historia',
+        lazy: async () => {
+          const { default: Historia } = await import('./components/Historia');
+          return { Component: Historia };
+        }
+      },
+      {
+        path: 'quienes-lo-hacemos',
+        lazy: async () => {
+          const { default: QuienesSomos } = await import('./components/QuienesSomos');
+          return { Component: QuienesSomos };
+        }
+      },
+      {
+        path: 'contacto',
+        lazy: async () => {
+          const { default: Contacto } = await import('./components/Contacto');
+          return { Component: Contacto };
+        }
+      },
+      {
+        path: 'aviso-legal',
+        lazy: async () => {
+          const { default: AvisoLegal } = await import('./components/AvisoLegal');
+          return { Component: AvisoLegal };
+        }
+      },
+      {
+        path: 'privacidad',
+        lazy: async () => {
+          const { default: Privacidad } = await import('./components/Privacidad');
+          return { Component: Privacidad };
+        }
+      },
+      {
+        path: 'cookies',
+        lazy: async () => {
+          const { default: Cookies } = await import('./components/Cookies');
+          return { Component: Cookies };
+        }
+      },
+      {
+        path: 'voces',
+        lazy: async () => {
+          const { default: VocesHub } = await import('./components/VocesHub');
+          return { Component: VocesHub };
+        }
+      },
+      {
+        path: 'voces/maria-hijo-adicciones-mar-del-plata',
+        lazy: async () => {
+          const { default: VozMariaHijoAdicciones } = await import('./components/VozMariaHijoAdicciones');
+          return { Component: VozMariaHijoAdicciones };
+        }
+      },
+      {
+        path: 'voces/andres-adicciones-mar-del-plata',
+        lazy: async () => {
+          const { default: VozAndresAdicciones } = await import('./components/VozAndresAdicciones');
+          return { Component: VozAndresAdicciones };
+        }
+      },
+      {
+        path: 'voces/carlos-hija-adicciones-mar-del-plata',
+        lazy: async () => {
+          const { default: VozCarlosHijaAdicciones } = await import('./components/VozCarlosHijaAdicciones');
+          return { Component: VozCarlosHijaAdicciones };
+        }
+      },
+      {
+        path: 'lecturas',
+        lazy: async () => {
+          const { default: LecturasHub } = await import('./components/LecturasHub');
+          return { Component: LecturasHub };
+        }
+      },
+      {
+        path: 'lecturas/como-saber-cuando-un-consumo-se-volvio-problematico',
+        lazy: async () => {
+          const { default: ArticuloConsumoProblematico } = await import('./components/ArticuloConsumoProblematico');
+          return { Component: ArticuloConsumoProblematico };
+        }
+      },
+      {
+        path: 'lecturas/cuando-las-adicciones-organizan-la-vida-familiar',
+        lazy: async () => {
+          const { default: ArticuloAdiccionesFamilia } = await import('./components/ArticuloAdiccionesFamilia');
+          return { Component: ArticuloAdiccionesFamilia };
+        }
+      },
+      {
+        path: '*',
+        lazy: async () => {
+          const { default: NotFound } = await import('./components/NotFound');
+          return { Component: NotFound };
+        }
+      },
     ],
   },
 ];
+

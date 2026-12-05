@@ -1,103 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  /* ── PALETA ATLÁNTICO SUR — El Faro Argentina ── */
-
-  /* Azules */
-  --oceano:      #2F5F7C;   /* color institucional principal */
-  --bruma:       #AFC7D8;   /* acento suave, números, detalles */
-  --salino:      #DCEAF1;   /* fondos de cards destacadas */
-
-  /* Cálidos */
-  --arena:       #E9E3D6;   /* nav, fondos cálidos */
-  --arena-banda: #DDD6C8;   /* banda de red — un tono más oscuro */
-  --marfil:      #F8F6F2;   /* fondo base de página */
-
-  /* Fondos sin blanco puro */
-  --fondo-card:  #F2F0EC;   /* cards y secciones tipo "blanco" */
-  --fondo-serv:  #EEEAE4;   /* sección servicios */
-
-  /* Texto */
-  --carbon:      #24333D;   /* texto principal */
-  --piedra:      #6D7477;   /* texto secundario */
-  --blanco-txt:  #ffffff;   /* SOLO para texto sobre fondos oscuros */
-
-  /* Acentos */
-  --sol:         #D9B56B;   /* dorado — solo detalles, nunca fondos */
-  --eucalipto:   #7E9488;   /* eyebrows, esperanza */
-
-  /* Bordes */
-  --borde:       #D8DFE3;
-  --borde-cal:   #E0D9CC;
-
-  /* Aliases para compatibilidad con JSX existente */
-  --azul-noche:       var(--oceano);
-  --azul-medio:       #1e4560;
-  --azul-cielo:       var(--oceano);
-  --azul-palido:      var(--salino);
-  --azul-suave:       var(--salino);
-  --arena-claro:      var(--arena-banda);
-  --tierra:           var(--piedra);
-  --crema:            var(--marfil);
-  --blanco:           var(--fondo-card);
-  --texto:            var(--carbon);
-  --texto-suave:      var(--piedra);
-  --texto-muy-suave:  #909699;
-  --borde-suave:      var(--borde-cal);
-
-  /* Tipografía */
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Espaciado */
-  --seccion-v: 72px;
-  --col-h:     48px;
-  --radio:     10px;
-}
-
 @theme {
-  --font-serif: var(--serif);
-  --font-sans:  var(--sans);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  
+  --color-sand: #E6DFD3;
+  --color-sand-light: #F3EFE6;
+  --color-olive: #5A5A40;
+  --color-olive-light: #7A7A5C;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E5C158;
+  --color-terra: #C06C55;
+  --color-terra-light: #D98371;
+  --color-terra-dark: #A65A46;
+  --color-offwhite: #FBF8F1;
+  --color-ink: #1A1A1A;
+  --color-ink-light: #333333;
 
-  --color-oceano:      var(--oceano);
-  --color-bruma:       var(--bruma);
-  --color-salino:      var(--salino);
-  --color-arena:       var(--arena);
-  --color-marfil:      var(--marfil);
-  --color-piedra:      var(--piedra);
-  --color-carbon:      var(--carbon);
-  --color-sol:         var(--sol);
-  --color-eucalipto:   var(--eucalipto);
-  --color-fondo-card:  var(--fondo-card);
-  --color-fondo-serv:  var(--fondo-serv);
+  --color-faro-ink: #F6F2EA;
+  --color-faro-bg: #1F2A22;
+  --color-faro-bg-alt: #33402F;
+  --color-faro-olive: #4F5D49;
+  --color-faro-olive-light: #6F7C63;
+  --color-faro-gold: #A98B5A;
+  --color-faro-terra: #7A6355;
 
-  /* aliases Tailwind */
-  --color-azul-noche:  var(--oceano);
-  --color-azul-cielo:  var(--oceano);
-  --color-azul-suave:  var(--salino);
-  --color-azul-palido: var(--salino);
-  --color-arena-claro: var(--arena-banda);
-  --color-tierra:      var(--piedra);
-  --color-crema:       var(--marfil);
-  --color-blanco:      var(--fondo-card);
-  --color-texto:       var(--carbon);
-  --color-texto-suave: var(--piedra);
-  --color-borde:       var(--borde-cal);
+  --animate-pulse-subtle: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
 }
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: var(--sans);
-  background: var(--marfil);
-  color: var(--carbon);
+  font-family: var(--font-sans);
+  background-color: var(--color-faro-bg);
+  color: var(--color-faro-ink);
   -webkit-font-smoothing: antialiased;
-  font-size: 15px;
 }
 
-h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+h1, h2, h3, h4, h5, h6, .font-serif {
+  font-family: var(--font-serif);
 }
 
 .pill-image {
@@ -112,36 +56,12 @@ h1, h2, h3 {
   box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-.glass-card {
-  background: rgba(13, 15, 14, 0.6) !important;
-  backdrop-filter: blur(16px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
-  border: 1px solid rgba(229, 169, 59, 0.12) !important;
-  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.05) !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.glass-card:hover {
-  background: rgba(13, 15, 14, 0.75) !important;
-  border: 1px solid rgba(229, 169, 59, 0.30) !important;
-  box-shadow: 0 16px 40px 0 rgba(229, 169, 59, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08) !important;
-  transform: translateY(-2px) !important;
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }
-
-.glass-card-olive {
-  background: rgba(162, 172, 142, 0.06) !important;
-  backdrop-filter: blur(16px) saturate(120%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
-  border: 1px solid rgba(162, 172, 142, 0.18) !important;
-  box-shadow: 0 16px 40px 0 rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.03) !important;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
-}
-
-.glass-card-olive:hover {
-  background: rgba(162, 172, 142, 0.12) !important;
-  border: 1px solid rgba(162, 172, 142, 0.35) !important;
-  box-shadow: 0 16px 40px 0 rgba(162, 172, 142, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.05) !important;
-  transform: translateY(-2px) !important;
-}
-
-

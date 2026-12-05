@@ -1,10 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Home, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Head } from 'vite-react-ssg';
 
 export default function NotFound() {
   return (
     <div className="bg-offwhite min-h-screen flex items-center justify-center pt-20">
+      <Head>
+        <title>Página no encontrada | El Faro Argentina</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Head>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -20,7 +25,7 @@ export default function NotFound() {
           </h1>
           
           <p className="text-xl text-ink-light font-light leading-relaxed mb-12">
-            La página que buscas no existe o ha cambiado de lugar. Puedes volver al inicio o escribirnos si necesitas orientación.
+            La página que buscás no existe o cambió de lugar. Podés volver al inicio o escribirnos si necesitás orientación.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6">

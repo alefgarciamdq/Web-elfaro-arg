@@ -1,7 +1,6 @@
 import { ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass, ShieldCheck } from 'lucide-react';
 import { Head } from 'vite-react-ssg';
 import JsonLd from './JsonLd';
 import FAQBlock from './FAQBlock';
@@ -109,6 +108,10 @@ export default function Fase5PageLayout({
             name: 'El Faro Argentina',
             url: SITE_URL,
             telephone: '+54 223 4921953',
+            founder: {
+              '@type': 'Person',
+              name: 'Alejandro García',
+            },
             address: {
               '@type': 'PostalAddress',
               streetAddress: 'Garay 2073',
@@ -133,14 +136,14 @@ export default function Fase5PageLayout({
         }}
       />
 
-      {/* 1. HERO EDITORIAL ATMOSFÉRICO */}
+      {/* 1. HERO EDITORIAL ATMOSFÉRICO (100% visible desde SSG, sin opacity:0) */}
       <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-32 overflow-hidden bg-[#141915] border-b border-white/10 min-h-[640px] lg:min-h-[720px] flex items-center">
-        <div className="absolute inset-0 z-0 pointer-events-none">
+        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
           <img
             src={heroImage.og}
             srcSet={heroImage.srcSet}
             sizes="100vw"
-            alt={heroImage.alt}
+            alt=""
             width={heroImage.width}
             height={heroImage.height}
             loading="eager"
@@ -157,62 +160,77 @@ export default function Fase5PageLayout({
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181E19]/90 backdrop-blur-sm border border-white/10 text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-6">
-                <Compass size={14} />
-                {badgeText}
-              </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181E19]/90 backdrop-blur-sm border border-white/15 text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-6">
+              <Compass size={14} aria-hidden="true" />
+              {badgeText}
+            </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#F6F2EA] leading-[1.12] mb-4">
-                {h1}
-              </h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#F6F2EA] leading-[1.12] mb-4">
+              {h1}
+            </h1>
 
-              <p className="font-serif italic text-xl sm:text-2xl text-[#C2A675] mb-6">
-                {hookSubtitle}
-              </p>
+            <p className="font-serif italic text-xl sm:text-2xl text-[#C2A675] mb-6">
+              {hookSubtitle}
+            </p>
 
-              <div className="space-y-4 text-base sm:text-lg text-[#EAE4D7] font-light leading-relaxed mb-8">
-                {heroParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
+            <div className="space-y-4 text-base sm:text-lg text-[#EAE4D7] font-light leading-relaxed mb-8">
+              {heroParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  to="/contacto"
-                  onClick={() =>
-                    trackCtaClick(
-                      `${trackingPrefix}_hero`,
-                      'Coordinar una primera entrevista',
-                      '/contacto'
-                    )
-                  }
-                  className="inline-flex items-center gap-3 bg-[#6F7C63] text-[#F6F2EA] px-7 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-[#5E6B53] transition-all shadow-lg"
-                >
-                  Coordinar una primera entrevista
-                  <ArrowRight size={18} />
-                </Link>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                to="/contacto"
+                onClick={() =>
+                  trackCtaClick(
+                    `${trackingPrefix}_hero`,
+                    'Coordinar una primera entrevista',
+                    '/contacto'
+                  )
+                }
+                className="inline-flex items-center gap-3 bg-[#C2A675] text-[#141915] px-7 py-4 rounded-full text-sm font-semibold tracking-wider uppercase hover:bg-[#D0B788] transition-all shadow-lg"
+              >
+                Coordinar una primera entrevista
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
 
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick(`${trackingPrefix}_hero`, waHref)}
-                  className="inline-flex items-center gap-3 bg-[#181E19]/90 backdrop-blur-sm text-[#F6F2EA] border border-white/15 px-7 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/5 transition-all"
-                >
-                  WhatsApp
-                </a>
-              </div>
-            </motion.div>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick(`${trackingPrefix}_hero`, waHref)}
+                className="inline-flex items-center gap-3 bg-[#181E19]/95 backdrop-blur-sm text-[#F6F2EA] border border-white/25 px-7 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/10 transition-all"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {children}
+
+      {/* REFERENCIA DE AUTORÍA Y DIRECCIÓN CLÍNICA */}
+      <section className="py-14 bg-[#181E19] border-b border-white/10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl bg-[#141915] border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-[#C2A675] text-xs font-semibold tracking-widest uppercase">
+                <ShieldCheck size={15} aria-hidden="true" />
+                Dirección y enfoque institucional
+              </div>
+              <p className="text-sm sm:text-base text-[#EAE4D7] font-light leading-relaxed">
+                Contenido clínico revisado en el marco de El Faro Argentina (Mar del Plata, desde 1993), proyecto fundado por{' '}
+                <strong className="font-medium text-[#F6F2EA]">Alejandro García</strong> —Psicología Social, intervención psicosocial, desarrollo humano y adicciones, con más de 30 años acompañando procesos y formación en Italia, Francia y Países Bajos— junto al equipo interdisciplinario de la{' '}
+                <Link to="/quienes-lo-hacemos" className="text-[#C2A675] underline underline-offset-4 hover:text-[#F6F2EA]">
+                  institución
+                </Link>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* PREGUNTAS FRECUENTES */}
       <section className="py-20 bg-[#141915] border-b border-white/10">
@@ -243,10 +261,10 @@ export default function Fase5PageLayout({
                   <h3 className="font-serif text-lg text-[#F6F2EA] group-hover:text-[#C2A675] transition-colors mb-1">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#9A968D] font-light">{item.desc}</p>
+                  <p className="text-xs text-[#C8C4BA] font-light">{item.desc}</p>
                 </div>
                 <div className="mt-4 flex items-center justify-end text-[#C2A675]">
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -271,10 +289,10 @@ export default function Fase5PageLayout({
                   '/contacto'
                 )
               }
-              className="inline-flex items-center justify-center gap-3 bg-[#6F7C63] text-[#F6F2EA] px-9 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-[#5E6B53] transition-all shadow-lg"
+              className="inline-flex items-center justify-center gap-3 bg-[#C2A675] text-[#141915] px-9 py-4 rounded-full text-sm font-semibold tracking-wider uppercase hover:bg-[#D0B788] transition-all shadow-lg"
             >
               Coordinar una primera entrevista
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
 
             <a
@@ -282,7 +300,7 @@ export default function Fase5PageLayout({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick(`${trackingPrefix}_cierre`, waHref)}
-              className="inline-flex items-center justify-center gap-3 bg-[#181E19] text-[#F6F2EA] border border-white/15 px-9 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/5 transition-all"
+              className="inline-flex items-center justify-center gap-3 bg-[#181E19] text-[#F6F2EA] border border-white/25 px-9 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/10 transition-all"
             >
               Hablemos por WhatsApp
             </a>
@@ -290,7 +308,7 @@ export default function Fase5PageLayout({
             <a
               href="tel:+542234921953"
               onClick={() => trackPhoneClick(`${trackingPrefix}_cierre`, '+542234921953')}
-              className="inline-flex items-center justify-center px-8 py-4 border border-white/20 text-[#F6F2EA] font-medium rounded-full hover:bg-white/5 transition-colors text-sm tracking-wide uppercase"
+              className="inline-flex items-center justify-center px-8 py-4 border border-white/25 text-[#F6F2EA] font-medium rounded-full hover:bg-white/10 transition-colors text-sm tracking-wide uppercase"
             >
               Llamar al (0223) 492-1953
             </a>

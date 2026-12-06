@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Fase5ImageSpec } from '../data/fase5Images';
-import { fadeUp, viewportConfig } from '../utils/animations';
 
 interface AmbientPhotoSectionProps {
   image: Fase5ImageSpec;
@@ -14,11 +12,12 @@ interface AmbientPhotoSectionProps {
   bgTone?: 'primary' | 'secondary';
   align?: 'left' | 'right';
   objectPosition?: string;
+  decorative?: boolean;
 }
 
 /**
  * Banda editorial con fotografía integrada ambientalmente mediante fundidos y degradados suaves.
- * Nunca presenta la imagen como ventana o caja independiente.
+ * Nunca presenta la imagen como ventana o caja independiente y mantiene opacidad 1 desde SSG.
  */
 export default function AmbientPhotoSection({
   image,
@@ -30,6 +29,7 @@ export default function AmbientPhotoSection({
   bgTone = 'secondary',
   align = 'left',
   objectPosition = 'object-center',
+  decorative = true,
 }: AmbientPhotoSectionProps) {
   const bgClass = bgTone === 'primary' ? 'bg-[#141915]' : 'bg-[#181E19]';
   const fromTone = bgTone === 'primary' ? 'from-[#141915]' : 'from-[#181E19]';
@@ -48,12 +48,12 @@ export default function AmbientPhotoSection({
       className={`relative py-20 sm:py-24 lg:py-28 overflow-hidden ${bgClass} border-b border-white/10`}
     >
       {/* Capa fotográfica ambiental con fundido orgánico */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden={decorative ? 'true' : undefined}>
         <img
           src={image.og}
           srcSet={image.srcSet}
           sizes="100vw"
-          alt={image.alt}
+          alt={decorative ? '' : image.alt}
           width={image.width}
           height={image.height}
           loading="lazy"
@@ -69,13 +69,7 @@ export default function AmbientPhotoSection({
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportConfig}
-          className={`max-w-2xl ${align === 'right' ? 'lg:ml-auto' : ''}`}
-        >
+        <div className={`max-w-2xl ${align === 'right' ? 'lg:ml-auto' : ''}`}>
           <p className="text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-3">
             {eyebrow}
           </p>
@@ -91,14 +85,14 @@ export default function AmbientPhotoSection({
             <div className="mt-8">
               <Link
                 to={ctaTo}
-                className="inline-flex items-center gap-3 bg-[#1B231C]/90 backdrop-blur-sm text-[#F6F2EA] border border-[#6F7C63]/50 px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-widest uppercase hover:bg-[#6F7C63] transition-all"
+                className="inline-flex items-center gap-3 bg-[#141915]/95 backdrop-blur-sm text-[#F6F2EA] border border-[#C2A675]/60 px-7 py-3.5 rounded-full text-xs sm:text-sm font-medium tracking-widest uppercase hover:bg-[#C2A675] hover:text-[#141915] transition-all"
               >
                 {ctaLabel}
                 <ArrowRight size={16} />
               </Link>
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,50 +1,54 @@
-import { motion } from 'framer-motion';
 import { Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Fase5PageLayout from './Fase5PageLayout';
 import AmbientPhotoSection from './AmbientPhotoSection';
 import { FASE5_IMAGES } from '../data/fase5Images';
-import { fadeUp, staggerContainer, viewportConfig } from '../utils/animations';
 import { FAQ } from '../types';
 
 export default function TerapiaGrupalMarDelPlata() {
   const pilaresOrigen = [
     {
-      title: 'Escucha sin juicio ni consejos apresurados',
+      title: 'Espacios grupales de continuidad',
       description:
-        'En Grupos Origen la prioridad es que cada persona pueda decir lo que está viviendo sin ser corregida ni reducida a una etiqueta.',
+        'Grupos Origen sostiene una continuidad semanal que permite profundizar en el proceso personal sin empezar de cero en cada encuentro.',
     },
     {
-      title: 'Reconocerse en la experiencia del otro',
+      title: 'Explorar la propia historia en vínculo',
       description:
-        'Escuchar cómo otro atraviesa una recaída, una culpa familiar o una decisión difícil rompe la sensación de estar solo con algo indecible.',
+        'Al escuchar y ser escuchado, aparecen conexiones entre la historia personal y las dificultades actuales en la familia, la pareja o el trabajo.',
     },
     {
-      title: 'Continuidad ambulatoria en Mar del Plata',
+      title: 'Reconocer patrones emocionales y vinculares',
       description:
-        'El grupo sostiene el entre-sesiones de la vida cotidiana: trabajo, casa, vínculos reales y desafíos diarios sin aislar a la persona en una internación.',
+        'El grupo vuelve visibles reacciones repetitivas —como callar, aislarse o responder con urgencia— y habilita modos más cuidados de relacionarse.',
     },
     {
-      title: 'Coordinación clínica estable',
+      title: 'Articulación con psicoterapia individual y adicciones',
       description:
-        'Cada grupo está acompañado por profesionales de El Faro que cuidan el encuadre, la confidencialidad y el proceso singular de cada integrante.',
+        'Puede integrarse con la psicoterapia individual o con los tratamientos ambulatorios para adicciones en Mar del Plata, sosteniendo la vida cotidiana sin internación.',
     },
   ];
 
   const faqs: FAQ[] = [
     {
-      question: '¿Qué diferencia hay entre Grupos Origen y Grupos Marea?',
+      question: '¿Qué diferencia hay entre la terapia grupal y la psicoterapia individual?',
       answer:
-        'Grupos Origen reúne el encuadre fundacional de terapia grupal centrada en la palabra, la escucha y el sostén cotidiano. Grupos Marea trabaja con foco en el movimiento emocional, la contención compartida y los tránsitos de cambio frente a crisis vitales o consumos.',
+        'La psicoterapia individual ofrece un espacio privado uno a uno para elaborar temas personales a tu propio ritmo. La terapia grupal aporta el intercambio con pares, la escucha compartida y la posibilidad de observar y transformar patrones vinculares en relación directa con otras personas.',
+    },
+    {
+      question: '¿Qué son Grupos Origen y Grupos Marea?',
+      answer:
+        'Grupos Origen son espacios grupales de continuidad que permiten profundizar en el proceso personal, explorar la propia historia y reconocer patrones emocionales y vinculares. Grupos Marea son espacios de profundización terapéutica que se desarrollan aproximadamente una vez al mes, donde todos trabajan simultáneamente a partir de una propuesta experiencial compartida cuyos temas continúan trabajándose en los espacios terapéuticos cotidianos.',
+    },
+    {
+      question: '¿Qué significa el espacio «Aquí y ahora»?',
+      answer:
+        'Es un espacio centrado en las experiencias, emociones y relaciones que emergen en el presente del proceso terapéutico, prestando atención a lo que ocurre en el encuentro actual.',
     },
     {
       question: '¿Cómo ingreso a un grupo terapéutico en Mar del Plata?',
       answer:
-        'El ingreso siempre comienza con una entrevista previa de admisión individual. Allí conocemos tu historia y acordamos en qué grupo y momento conviene integrarte.',
-    },
-    {
-      question: '¿Los grupos son únicamente para personas con adicciones?',
-      answer:
-        'No. Contamos con espacios grupales orientados a tratamientos ambulatorios para adicciones en Mar del Plata y también grupos de acompañamiento emocional para crisis vinculares, duelos o ansiedad.',
+        'Siempre a través de una entrevista previa de orientación individual en nuestra sede de Garay 2073, donde evaluamos juntos el momento y el grupo adecuado.',
     },
   ];
 
@@ -52,7 +56,7 @@ export default function TerapiaGrupalMarDelPlata() {
     <Fase5PageLayout
       slug="terapia-grupal-mar-del-plata"
       titleTag="Terapia grupal en Mar del Plata | Grupos Origen y Grupos Marea | El Faro"
-      metaDescription="Terapia grupal en Mar del Plata en El Faro. Grupos terapéuticos Origen y Marea para acompañamiento emocional, vínculos y tratamientos ambulatorios para adicciones."
+      metaDescription="Terapia grupal en Mar del Plata en El Faro. Grupos Origen de continuidad, Grupos Marea de profundización mensual y Aquí y ahora."
       serviceName="Terapia grupal en Mar del Plata"
       serviceType="Terapia grupal y grupos terapéuticos"
       breadcrumbParent={{
@@ -65,8 +69,8 @@ export default function TerapiaGrupalMarDelPlata() {
       h1="Terapia grupal en Mar del Plata"
       hookSubtitle="Escuchar a otros suele devolver las palabras que a uno le faltaban."
       heroParagraphs={[
-        'El sufrimiento emocional y los consumos problemáticos tienden a encerrar a la persona en silencio, vergüenza o explicaciones que ya no alcanzan.',
-        'En los grupos terapéuticos de El Faro en Mar del Plata el encuentro con pares coordinado por un equipo clínico transforma el aislamiento en pertenencia, espejo honesto y sostén sostenido en el tiempo.',
+        'A diferencia de la psicoterapia individual —que ofrece un espacio íntimo uno a uno—, la terapia grupal pone en juego la escucha entre pares y el espejo vincular en tiempo real.',
+        'En los grupos terapéuticos de El Faro en Mar del Plata trabajamos en continuidad mediante Grupos Origen, profundizamos mensualmente en Grupos Marea y atendemos lo que emerge en el Aquí y ahora.',
       ]}
       trackingPrefix="terapia_grupal"
       whatsappMessage="Hola, quisiera consultar por los grupos de terapia grupal en El Faro Mar del Plata."
@@ -79,9 +83,9 @@ export default function TerapiaGrupalMarDelPlata() {
           link: '/espacios-terapeuticos-mar-del-plata',
         },
         {
-          title: 'Adicciones en Mar del Plata',
-          desc: 'Tratamiento ambulatorio y orientación familiar',
-          link: '/adicciones-mar-del-plata',
+          title: 'Psicoterapia individual',
+          desc: 'Atención psicológica uno a uno en Mar del Plata',
+          link: '/psicologo-mar-del-plata',
         },
         {
           title: 'Psicodrama',
@@ -90,55 +94,45 @@ export default function TerapiaGrupalMarDelPlata() {
         },
         {
           title: 'Bonding Therapy',
-          desc: 'Regulación afectiva y apego en vínculo',
+          desc: 'Bonding Psychotherapy, apego y regulación afectiva',
           link: '/bonding-mar-del-plata',
         },
       ]}
       closingTitle="No tenés que atravesar esto en silencio."
-      closingText="Atención presencial en Garay 2073, Mar del Plata. Coordinamos una entrevista inicial para evaluar qué grupo terapéutico acompaña mejor tu momento."
+      closingText="Atención presencial en Garay 2073, Mar del Plata. Coordinamos una entrevista inicial para evaluar si un grupo terapéutico —o combinarlo con psicoterapia individual— acompaña mejor tu momento."
     >
       {/* SECCIÓN GRUPOS ORIGEN */}
       <section className="py-24 bg-[#181E19] border-b border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="max-w-3xl mb-14"
-          >
+          <div className="max-w-3xl mb-14">
             <div className="inline-flex items-center gap-2 text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-4">
-              <Users size={16} />
+              <Users size={16} aria-hidden="true" />
               Grupos Origen
             </div>
             <h2 className="text-3xl sm:text-4xl font-serif text-[#F6F2EA] mb-4">
-              La ronda donde la palabra vuelve a tener peso
+              Continuidad para explorar la historia y los patrones vinculares
             </h2>
             <p className="text-base sm:text-lg text-[#C8C4BA] font-light leading-relaxed">
-              Desde los inicios de El Faro en 1993, el grupo terapéutico funciona como un espacio vivo de honestidad, cuidado y responsabilidad compartida.
+              Grupos Origen son espacios grupales de continuidad que permiten profundizar en el proceso personal, explorar la propia historia y reconocer patrones emocionales y vinculares. Si todavía dudás entre empezar en grupo o en consulta individual, podés conocer también nuestro espacio de{' '}
+              <Link to="/psicologo-mar-del-plata" className="text-[#C2A675] underline underline-offset-4 hover:text-[#F6F2EA]">
+                psicoterapia individual en Mar del Plata
+              </Link>.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportConfig}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pilaresOrigen.map((item, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                variants={fadeUp}
                 className="p-7 rounded-2xl bg-[#141915] border border-white/10 hover:border-[#6F7C63]/40 transition-colors"
               >
                 <h3 className="text-xl font-serif text-[#F6F2EA] mb-3">{item.title}</h3>
                 <p className="text-sm sm:text-base text-[#C8C4BA] font-light leading-relaxed">
                   {item.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -146,28 +140,30 @@ export default function TerapiaGrupalMarDelPlata() {
       <AmbientPhotoSection
         image={FASE5_IMAGES.gruposMarea}
         eyebrow="Grupos Marea"
-        title="Atravesar la marea emocional sin soltar el rumbo"
+        title="Profundización terapéutica a partir de una propuesta experiencial compartida"
         paragraphs={[
-          'Hay etapas donde las emociones suben y bajan con fuerza: duelos recientes, comienzos de abstinencia, cambios familiares o momentos de mucha exigencia.',
-          'En Grupos Marea trabajamos en ronda cercana —como alrededor de un mate compartido— para sostener los vaivenes sin perder el faro ni volver a respuestas que lastiman.',
+          'Grupos Marea son espacios de profundización terapéutica que se desarrollan aproximadamente una vez al mes.',
+          'Todos los participantes trabajan simultáneamente a partir de una propuesta experiencial compartida que funciona como disparador de temas personales. Estos temas continúan trabajándose luego en los demás espacios terapéuticos cotidianos, dando continuidad real al proceso.',
         ]}
         bgTone="primary"
         align="left"
         objectPosition="object-[62%_35%]"
+        decorative={false}
       />
 
       {/* SECCIÓN AQUÍ Y AHORA */}
       <AmbientPhotoSection
         image={FASE5_IMAGES.aquiYAhora}
         eyebrow="Aquí y ahora"
-        title="Frenar la prisa para escucharse de verdad"
+        title="Lo que emerge en el presente del proceso terapéutico"
         paragraphs={[
-          'Antes de responder desde la defensa o la urgencia, el grupo entrena la pausa: respirar, registrar qué se mueve por dentro y hablar desde lo que está pasando hoy.',
-          'Ese anclaje en el presente es uno de los pilares del acompañamiento emocional en El Faro.',
+          'El espacio de Aquí y ahora está centrado en las experiencias, emociones y relaciones que emergen en el presente del proceso terapéutico.',
+          'Más allá de analizar solo lo ocurrido afuera o en el pasado, prestar atención a lo que se activa en el encuentro actual ayuda a reconocer cómo nos vinculamos hoy y qué nuevas respuestas podemos ensayar.',
         ]}
         bgTone="secondary"
         align="right"
         objectPosition="object-[55%_25%]"
+        decorative={false}
       />
     </Fase5PageLayout>
   );

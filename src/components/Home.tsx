@@ -226,9 +226,13 @@ export default function Home() {
             <Link to="/asociacion" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
               buscás tratamiento ambulatorio de adicciones en Mar del Plata
             </Link>
+            ,{' '}
+            <Link to="/espacios-terapeuticos-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
+              querés conocer nuestros espacios terapéuticos y grupos
+            </Link>
             , o{' '}
             <Link to="/psicologo-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
-              necesitás orientación para entender qué hacer
+              necesitás psicoterapia individual para entender qué hacer
             </Link>
             .
           </p>

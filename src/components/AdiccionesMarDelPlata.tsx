@@ -836,14 +836,19 @@ export default function AdiccionesMarDelPlata() {
                 link: "/como-pedir-ayuda-psicologia-mar-del-plata" 
               },
               { 
-                title: "Psicólogo en MdP", 
-                desc: "Espacio individual y clínico", 
+                title: "Psicoterapia individual", 
+                desc: "Espacio clínico uno a uno en Mar del Plata", 
                 link: "/psicologo-mar-del-plata" 
               },
               { 
-                title: "Terapia familiar", 
-                desc: "Dinámica familiar y acompañamiento", 
-                link: "/terapia-familiar-mar-del-plata" 
+                title: "Espacios terapéuticos", 
+                desc: "Terapia grupal, psicodrama, Bonding Therapy y talleres", 
+                link: "/espacios-terapeuticos-mar-del-plata" 
+              },
+              { 
+                title: "Terapia grupal", 
+                desc: "Grupos Origen de continuidad y Grupos Marea", 
+                link: "/terapia-grupal-mar-del-plata" 
               },
               { 
                 title: "Asociación Civil", 

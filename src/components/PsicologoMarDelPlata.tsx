@@ -503,14 +503,28 @@ export default function PsicologoMarDelPlata() {
                     Grupos Terapéuticos y Dispositivos de Día
                   </h3>
                   <p className="text-base sm:text-lg text-[#C8C4BA] font-light leading-relaxed mb-4 max-w-3xl">
-                    Cuando una sesión semanal resulta insuficiente o la persona necesita una estructura cotidiana más contenedora, El Faro dispone de espacios grupales terapéuticos, Centro de Día y Centro de Mediodía en Mar del Plata. Estos dispositivos permiten sostener tratamientos intensivos y cuidados sin desarraigar a la persona de su entorno familiar y social.
+                    Mientras la psicoterapia individual ofrece un encuentro privado uno a uno para elaborar tu proceso personal, cuando hace falta sostén compartido o trabajo en vínculo disponemos de espacios grupales y experienciales (Grupos Origen, Grupos Marea, psicodrama, Bonding Therapy y talleres expresivos) sin desarraigarte de tu vida cotidiana.
                   </p>
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap gap-6">
+                    <Link 
+                      to="/terapia-grupal-mar-del-plata"
+                      className="inline-flex items-center gap-2 text-sm text-[#C2A675] hover:text-[#F6F2EA] transition-colors font-medium"
+                    >
+                      <span>Terapia grupal</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link 
+                      to="/espacios-terapeuticos-mar-del-plata"
+                      className="inline-flex items-center gap-2 text-sm text-[#C2A675] hover:text-[#F6F2EA] transition-colors font-medium"
+                    >
+                      <span>Conocé todos nuestros espacios</span>
+                      <ArrowRight size={14} />
+                    </Link>
                     <Link 
                       to="/adicciones-mar-del-plata"
                       className="inline-flex items-center gap-2 text-sm text-[#C2A675] hover:text-[#F6F2EA] transition-colors font-medium"
                     >
-                      <span>Ver abordaje ambulatorio intensivo y consumos problemáticos</span>
+                      <span>Abordaje ambulatorio en adicciones</span>
                       <ArrowRight size={14} />
                     </Link>
                   </div>

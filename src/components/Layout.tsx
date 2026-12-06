@@ -118,8 +118,6 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   const mobileServiceLinks = [
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
     { name: 'Psicología', path: '/psicologo-mar-del-plata' },
-    { name: 'Familia', path: '/terapia-familiar-mar-del-plata' },
-    { name: 'Pareja', path: '/terapia-pareja-mar-del-plata' },
     { name: 'Cómo pedir ayuda', path: '/como-pedir-ayuda-psicologia-mar-del-plata' },
   ];
 
@@ -183,7 +181,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             </Link>
 
             {/* Desktop Nav */}
-            <nav aria-label="Navegación principal" className="hidden lg:flex items-center ml-auto gap-2.5 xl:gap-5">
+            <nav aria-label="Navegación principal" className="hidden lg:flex items-center ml-auto gap-2 xl:gap-5">
               <a 
                 href="tel:+542234921953" 
                 onClick={() => trackPhoneClick('header', '+542234921953')}
@@ -232,7 +230,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                       : 'text-faro-ink/80 hover:text-faro-gold'
                   }`}
                 >
-                  <span>Terapias</span>
+                  <span>Familia y pareja</span>
                   <ChevronDown
                     size={14}
                     className={`transition-transform duration-200 ${isTerapiasOpen ? 'rotate-180 text-faro-gold' : ''}`}
@@ -407,6 +405,24 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 {link.name}
               </Link>
             ))}
+
+            {/* Grupo Familia y pareja en móvil */}
+            <div className="flex flex-col gap-1.5 items-center pt-1">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-faro-gold/90 font-sans font-semibold">
+                Familia y pareja
+              </span>
+              {terapiasSublinks.map((sublink) => (
+                <Link
+                  key={sublink.path}
+                  to={sublink.path}
+                  className={`text-lg font-serif tracking-wide transition-colors ${
+                    location.pathname === sublink.path ? 'text-faro-gold font-medium' : 'text-faro-ink/90'
+                  }`}
+                >
+                  {sublink.name}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Separación visual */}

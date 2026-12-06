@@ -94,43 +94,38 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   const desktopNavBeforeTerapias = [
     { name: 'Inicio', path: '/' },
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
-    { name: 'Psicología', path: '/psicologo-mar-del-plata' },
   ];
 
-  const terapiasSublinks = [
+  const espaciosSublinks = [
+    { name: 'Psicoterapia individual', path: '/psicologo-mar-del-plata' },
+    { name: 'Terapia grupal', path: '/terapia-grupal-mar-del-plata' },
     { name: 'Terapia familiar', path: '/terapia-familiar-mar-del-plata' },
     { name: 'Terapia de pareja', path: '/terapia-pareja-mar-del-plata' },
+    { name: 'Talleres terapéuticos', path: '/talleres-terapeuticos-mar-del-plata' },
   ];
+
+  const espaciosFeaturedLink = {
+    name: 'Conocé todos nuestros espacios',
+    path: '/espacios-terapeuticos-mar-del-plata',
+  };
 
   const desktopNavAfterTerapias = [
     { name: 'Voces', path: '/voces' },
     { name: 'Lecturas', path: '/lecturas' },
   ];
 
-  const isTerapiasActive = terapiasSublinks.some((link) => location.pathname === link.path);
+  const isTerapiasActive =
+    espaciosSublinks.some((link) => location.pathname === link.path) ||
+    location.pathname === espaciosFeaturedLink.path;
 
   const elFaroSublinks = [
-    { name: 'Espacios terapéuticos', path: '/espacios-terapeuticos-mar-del-plata' },
-    { name: 'Terapia grupal', path: '/terapia-grupal-mar-del-plata' },
-    { name: 'Psicodrama', path: '/psicodrama-mar-del-plata' },
-    { name: 'Bonding Therapy', path: '/bonding-mar-del-plata' },
-    { name: 'Talleres terapéuticos', path: '/talleres-terapeuticos-mar-del-plata' },
     { name: 'Nuestros orígenes', path: '/asociacion' },
     { name: 'Historia', path: '/historia' },
     { name: 'Quiénes lo hacemos', path: '/quienes-lo-hacemos' },
   ];
 
-  const espaciosSublinks = [
-    { name: 'Espacios terapéuticos', path: '/espacios-terapeuticos-mar-del-plata' },
-    { name: 'Terapia grupal', path: '/terapia-grupal-mar-del-plata' },
-    { name: 'Psicodrama', path: '/psicodrama-mar-del-plata' },
-    { name: 'Bonding Therapy', path: '/bonding-mar-del-plata' },
-    { name: 'Talleres terapéuticos', path: '/talleres-terapeuticos-mar-del-plata' },
-  ];
-
   const mobileServiceLinks = [
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
-    { name: 'Psicología', path: '/psicologo-mar-del-plata' },
     { name: 'Cómo pedir ayuda', path: '/como-pedir-ayuda-psicologia-mar-del-plata' },
   ];
 
@@ -219,7 +214,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 </Link>
               ))}
 
-              {/* Dropdown TERAPIAS (Familia y Pareja) */}
+              {/* Dropdown ESPACIOS DEL FARO */}
               <div
                 ref={terapiasRef}
                 className="relative shrink-0"
@@ -243,7 +238,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                       : 'text-faro-ink/80 hover:text-faro-gold'
                   }`}
                 >
-                  <span>Familia y pareja</span>
+                  <span>Espacios del Faro</span>
                   <ChevronDown
                     size={14}
                     className={`transition-transform duration-200 ${isTerapiasOpen ? 'rotate-180 text-faro-gold' : ''}`}
@@ -252,14 +247,14 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 </button>
 
                 <div
-                  className={`absolute top-full left-1/2 -translate-x-1/2 w-52 py-2 rounded-2xl bg-faro-bg-alt/95 backdrop-blur-md border border-faro-olive/40 shadow-xl z-50 transition-all duration-150 ease-out motion-reduce:transition-none ${
+                  className={`absolute top-full left-1/2 -translate-x-1/2 w-64 py-2 rounded-2xl bg-faro-bg-alt/95 backdrop-blur-md border border-faro-olive/40 shadow-xl z-50 transition-all duration-150 ease-out motion-reduce:transition-none ${
                     isTerapiasOpen
                       ? 'opacity-100 translate-y-0 pointer-events-auto visible'
                       : 'opacity-0 translate-y-1.5 pointer-events-none invisible'
                   }`}
                   aria-hidden={!isTerapiasOpen}
                 >
-                  {terapiasSublinks.map((sublink) => (
+                  {espaciosSublinks.map((sublink) => (
                     <Link
                       key={sublink.path}
                       to={sublink.path}
@@ -273,6 +268,18 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                       {sublink.name}
                     </Link>
                   ))}
+                  <div className="my-1.5 mx-3 h-px bg-faro-olive/30" />
+                  <Link
+                    to={espaciosFeaturedLink.path}
+                    onClick={() => setIsTerapiasOpen(false)}
+                    className={`block px-4 py-2 text-xs xl:text-sm font-sans font-semibold tracking-wide transition-colors ${
+                      location.pathname === espaciosFeaturedLink.path
+                        ? 'text-faro-gold bg-faro-olive/25'
+                        : 'text-faro-gold hover:bg-faro-olive/15'
+                    }`}
+                  >
+                    {espaciosFeaturedLink.name}
+                  </Link>
                 </div>
               </div>
 
@@ -419,28 +426,10 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
               </Link>
             ))}
 
-            {/* Grupo Familia y pareja en móvil */}
+            {/* Grupo Espacios del Faro en móvil */}
             <div className="flex flex-col gap-1.5 items-center pt-1">
               <span className="text-[11px] uppercase tracking-[0.2em] text-faro-gold/90 font-sans font-semibold">
-                Familia y pareja
-              </span>
-              {terapiasSublinks.map((sublink) => (
-                <Link
-                  key={sublink.path}
-                  to={sublink.path}
-                  className={`text-lg font-serif tracking-wide transition-colors ${
-                    location.pathname === sublink.path ? 'text-faro-gold font-medium' : 'text-faro-ink/90'
-                  }`}
-                >
-                  {sublink.name}
-                </Link>
-              ))}
-            </div>
-
-            {/* Grupo Espacios terapéuticos en móvil */}
-            <div className="flex flex-col gap-1.5 items-center pt-1">
-              <span className="text-[11px] uppercase tracking-[0.2em] text-faro-gold/90 font-sans font-semibold">
-                Espacios terapéuticos
+                Espacios del Faro
               </span>
               {espaciosSublinks.map((sublink) => (
                 <Link
@@ -453,6 +442,16 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                   {sublink.name}
                 </Link>
               ))}
+              <Link
+                to={espaciosFeaturedLink.path}
+                className={`mt-1 px-4 py-1.5 rounded-full border border-faro-gold/40 text-sm font-sans font-medium tracking-wide transition-colors ${
+                  location.pathname === espaciosFeaturedLink.path
+                    ? 'bg-faro-gold/20 text-faro-gold'
+                    : 'text-faro-gold hover:bg-faro-gold/10'
+                }`}
+              >
+                {espaciosFeaturedLink.name}
+              </Link>
             </div>
           </div>
 

@@ -119,7 +119,6 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
     location.pathname === espaciosFeaturedLink.path;
 
   const elFaroSublinks = [
-    { name: 'Nuestros orígenes', path: '/asociacion' },
     { name: 'Historia', path: '/historia' },
     { name: 'Quiénes lo hacemos', path: '/quienes-lo-hacemos' },
   ];
@@ -135,7 +134,6 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   ];
 
   const mobileInstitutionalLinks = [
-    { name: 'Nuestros orígenes', path: '/asociacion' },
     { name: 'Historia', path: '/historia' },
     { name: 'Quiénes lo hacemos', path: '/quienes-lo-hacemos' },
   ];
@@ -649,7 +647,6 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 <li><Link to="/bonding-mar-del-plata" className="hover:text-faro-gold transition-colors">Bonding Therapy</Link></li>
                 <li><Link to="/talleres-terapeuticos-mar-del-plata" className="hover:text-faro-gold transition-colors">Talleres terapéuticos</Link></li>
                 <li><Link to="/como-pedir-ayuda-psicologia-mar-del-plata" className="hover:text-faro-gold transition-colors">Cómo pedir ayuda</Link></li>
-                <li><Link to="/asociacion" className="hover:text-faro-gold transition-colors">Nuestros Orígenes</Link></li>
                 <li><Link to="/historia" className="hover:text-faro-gold transition-colors">Nuestra Historia</Link></li>
                 <li><Link to="/quienes-lo-hacemos" className="hover:text-faro-gold transition-colors">Quiénes lo hacemos</Link></li>
                 <li><Link to="/contacto" className="hover:text-faro-gold transition-colors">Contacto</Link></li>

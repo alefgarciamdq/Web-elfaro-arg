@@ -223,8 +223,8 @@ export default function Home() {
               atravesás un conflicto de pareja
             </Link>
             ,{' '}
-            <Link to="/asociacion" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
-              buscás tratamiento ambulatorio de adicciones en Mar del Plata
+            <Link to="/historia" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
+              querés conocer nuestra historia desde 1993 en Mar del Plata
             </Link>
             ,{' '}
             <Link to="/espacios-terapeuticos-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">

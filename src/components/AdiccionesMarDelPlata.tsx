@@ -851,9 +851,9 @@ export default function AdiccionesMarDelPlata() {
                 link: "/terapia-grupal-mar-del-plata" 
               },
               { 
-                title: "Asociación Civil", 
-                desc: "Nuestra historia y marco institucional", 
-                link: "/asociacion" 
+                title: "Nuestra historia", 
+                desc: "Más de 30 años de trabajo en Mar del Plata", 
+                link: "/historia" 
               }
             ].map((item, i) => (
               <Link 

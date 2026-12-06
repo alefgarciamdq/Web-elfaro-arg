@@ -6,6 +6,11 @@
       "source": "/terapia-mar-del-plata",
       "destination": "/terapia-familiar-mar-del-plata",
       "permanent": true
+    },
+    {
+      "source": "/asociacion",
+      "destination": "/historia",
+      "statusCode": 302
     }
   ],
   "git": {

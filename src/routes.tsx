@@ -1,5 +1,5 @@
 import React from 'react';
-import { RouteObject } from 'react-router-dom';
+import { Navigate, RouteObject } from 'react-router-dom';
 import App from './App';
 
 export const routes: RouteObject[] = [
@@ -86,10 +86,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: 'asociacion',
-        lazy: async () => {
-          const { default: Asociacion } = await import('./components/Asociacion');
-          return { Component: Asociacion };
-        }
+        element: <Navigate to="/historia" replace />
       },
       {
         path: 'historia',

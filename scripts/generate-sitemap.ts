@@ -17,7 +17,6 @@ const staticPages = [
   { url: '/bonding-mar-del-plata', priority: '0.8', changefreq: 'monthly' },
   { url: '/terapia-grupal-mar-del-plata', priority: '0.8', changefreq: 'monthly' },
   { url: '/talleres-terapeuticos-mar-del-plata', priority: '0.8', changefreq: 'monthly' },
-  { url: '/asociacion', priority: '0.7', changefreq: 'monthly' },
   { url: '/historia', priority: '0.7', changefreq: 'monthly' },
   { url: '/quienes-lo-hacemos', priority: '0.8', changefreq: 'monthly' },
   { url: '/contacto', priority: '0.7', changefreq: 'monthly' },

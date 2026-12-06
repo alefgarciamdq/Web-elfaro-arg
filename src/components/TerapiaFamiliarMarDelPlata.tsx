@@ -173,17 +173,40 @@ export default function TerapiaFamiliarMarDelPlata() {
         }}
       />
 
-      {/* 1. HERO EDITORIAL */}
-      <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-[#141915] border-b border-white/10 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      {/* 1. HERO EDITORIAL ATMOSFÉRICO */}
+      <section className="relative pt-28 pb-20 lg:pt-36 lg:pb-32 overflow-hidden bg-[#141915] border-b border-white/10 min-h-[640px] lg:min-h-[720px] flex items-center">
+        {/* Fondo ilustrativo ambiental integrado */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <img
+            src={IMG_FAMILIAR_OG}
+            srcSet={IMG_FAMILIAR_SRCSET}
+            sizes="100vw"
+            alt="Ilustración editorial de una conversación terapéutica familiar con madre, padre, hijo adolescente y terapeuta en un espacio cálido con referencia al faro"
+            width={1448}
+            height={1086}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-[66%_28%] opacity-50 blur-[1.5px] scale-[1.03] filter contrast-[1.04]"
+          />
+          {/* Móvil: degradado vertical profundo para máxima legibilidad */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141915] via-[#141915]/88 to-[#141915]/65 lg:hidden" />
+          {/* Desktop: fundido horizontal de izquierda a derecha */}
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#141915] via-[#141915]/92 via-50% to-[#141915]/30" />
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-[#141915] via-[#141915]/75 to-transparent max-w-4xl" />
+          {/* Fundidos superior e inferior */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141915] via-[#141915]/25 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#141915]/85 to-transparent" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+          <div className="max-w-3xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181E19] border border-white/10 text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181E19]/90 backdrop-blur-sm border border-white/10 text-[#C2A675] text-xs font-semibold tracking-widest uppercase mb-6">
                 <Users size={14} />
                 Abordaje sistémico · Familia
               </div>
@@ -196,7 +219,7 @@ export default function TerapiaFamiliarMarDelPlata() {
                 Cuando el problema empieza a atravesar a toda la familia.
               </p>
 
-              <div className="space-y-4 text-base sm:text-lg text-[#C8C4BA] font-light leading-relaxed mb-8">
+              <div className="space-y-4 text-base sm:text-lg text-[#EAE4D7] font-light leading-relaxed mb-8">
                 <p>
                   A veces una familia llega a consulta preocupada por uno de sus integrantes. Un hijo que se aísla, una conducta que preocupa, discusiones que se repiten o un consumo que empieza a organizar la vida de todos.
                 </p>
@@ -230,32 +253,10 @@ export default function TerapiaFamiliarMarDelPlata() {
                       'https://wa.me/5492235923790?text=Hola,%20quisiera%20hacer%20una%20consulta%20sobre%20terapia%20familiar%20en%20El%20Faro.'
                     )
                   }
-                  className="inline-flex items-center gap-3 bg-[#181E19] text-[#F6F2EA] border border-white/15 px-7 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/5 transition-all"
+                  className="inline-flex items-center gap-3 bg-[#181E19]/90 backdrop-blur-sm text-[#F6F2EA] border border-white/15 px-7 py-4 rounded-full text-sm font-medium tracking-widest uppercase hover:bg-white/5 transition-all"
                 >
                   WhatsApp
                 </a>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
-            >
-              <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-[#181E19] shadow-2xl">
-                <img
-                  src={IMG_FAMILIAR_OG}
-                  srcSet={IMG_FAMILIAR_SRCSET}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  alt="Ilustración editorial de una conversación terapéutica familiar con madre, padre, hijo adolescente y terapeuta en un espacio cálido con referencia al faro"
-                  width={1448}
-                  height={1086}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-auto object-cover"
-                />
               </div>
             </motion.div>
           </div>
@@ -360,12 +361,14 @@ export default function TerapiaFamiliarMarDelPlata() {
       </section>
 
       {/* 5. PREGUNTAS FRECUENTES */}
-      <section className="py-24 bg-[#141915] border-b border-white/10">
+      <section className="py-20 bg-[#141915] border-b border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-serif text-[#F6F2EA] mb-10 text-center">
-            Preguntas frecuentes sobre terapia familiar
-          </h2>
-          <FAQBlock faqs={faqsFamilia} />
+          <FAQBlock
+            faqs={faqsFamilia}
+            title="Preguntas frecuentes sobre terapia familiar"
+            variant="dark"
+            bgClass="bg-[#1B231C] rounded-3xl border border-[#6F7C63]/30 px-6 sm:px-10 py-14 sm:py-16"
+          />
         </div>
       </section>
 

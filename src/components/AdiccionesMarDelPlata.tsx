@@ -841,9 +841,9 @@ export default function AdiccionesMarDelPlata() {
                 link: "/psicologo-mar-del-plata" 
               },
               { 
-                title: "Terapia y vínculos", 
-                desc: "Parejas y dinámica familiar", 
-                link: "/terapia-mar-del-plata" 
+                title: "Terapia familiar", 
+                desc: "Dinámica familiar y acompañamiento", 
+                link: "/terapia-familiar-mar-del-plata" 
               },
               { 
                 title: "Asociación Civil", 

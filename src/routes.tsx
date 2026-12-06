@@ -36,10 +36,17 @@ export const routes: RouteObject[] = [
         }
       },
       {
-        path: 'terapia-mar-del-plata',
+        path: 'terapia-familiar-mar-del-plata',
         lazy: async () => {
-          const { default: TerapiaMarDelPlata } = await import('./components/TerapiaMarDelPlata');
-          return { Component: TerapiaMarDelPlata };
+          const { default: TerapiaFamiliarMarDelPlata } = await import('./components/TerapiaFamiliarMarDelPlata');
+          return { Component: TerapiaFamiliarMarDelPlata };
+        }
+      },
+      {
+        path: 'terapia-pareja-mar-del-plata',
+        lazy: async () => {
+          const { default: TerapiaParejaMarDelPlata } = await import('./components/TerapiaParejaMarDelPlata');
+          return { Component: TerapiaParejaMarDelPlata };
         }
       },
       {

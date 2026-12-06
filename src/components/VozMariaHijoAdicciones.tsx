@@ -713,10 +713,10 @@ export default function VozMariaHijoAdicciones() {
                   Cómo pedir ayuda
                 </Link>
                 <Link
-                  to="/terapia-mar-del-plata"
+                  to="/terapia-familiar-mar-del-plata"
                   className="hover:text-[#C2A675] underline underline-offset-4 transition-colors"
                 >
-                  Terapia psicológica
+                  Terapia familiar
                 </Link>
                 <Link
                   to="/contacto"

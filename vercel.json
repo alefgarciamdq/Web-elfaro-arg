@@ -1,6 +1,13 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/terapia-mar-del-plata",
+      "destination": "/terapia-familiar-mar-del-plata",
+      "permanent": true
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "main": true

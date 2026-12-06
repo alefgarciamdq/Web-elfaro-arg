@@ -870,10 +870,10 @@ export default function VozAndresAdicciones() {
                   Cómo pedir ayuda
                 </Link>
                 <Link
-                  to="/terapia-mar-del-plata"
+                  to="/terapia-pareja-mar-del-plata"
                   className="hover:text-[#C2A675] underline underline-offset-4 transition-colors"
                 >
-                  Terapia psicológica
+                  Terapia de pareja
                 </Link>
                 <Link
                   to="/contacto"

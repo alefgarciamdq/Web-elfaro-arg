@@ -471,12 +471,19 @@ export default function PsicologoMarDelPlata() {
                   <p className="text-base sm:text-lg text-[#C8C4BA] font-light leading-relaxed mb-4 max-w-3xl">
                     El sufrimiento rara vez ocurre de forma aislada; suele tejerse y repercutir en los vínculos más cercanos. Ofrecemos terapia familiar y de pareja para abrir canales de conversación donde hoy hay reproche o distancia, ayudar a los adultos a fijar acuerdos y pautas de convivencia, y acompañar a padres frente a momentos difíciles de sus hijos.
                   </p>
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-wrap gap-6">
                     <Link 
-                      to="/terapia-mar-del-plata"
+                      to="/terapia-familiar-mar-del-plata"
                       className="inline-flex items-center gap-2 text-sm text-[#C2A675] hover:text-[#F6F2EA] transition-colors font-medium"
                     >
-                      <span>Conocé más sobre nuestro trabajo con familias y parejas</span>
+                      <span>Terapia familiar</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link 
+                      to="/terapia-pareja-mar-del-plata"
+                      className="inline-flex items-center gap-2 text-sm text-[#C2A675] hover:text-[#F6F2EA] transition-colors font-medium"
+                    >
+                      <span>Terapia de pareja</span>
                       <ArrowRight size={14} />
                     </Link>
                   </div>

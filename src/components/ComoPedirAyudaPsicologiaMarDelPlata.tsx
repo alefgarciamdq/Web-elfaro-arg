@@ -403,7 +403,7 @@ export default function ComoPedirAyudaPsicologiaMarDelPlata() {
 
             {/* Card 2: Pareja y vínculos */}
             <Link 
-              to="/terapia-mar-del-plata"
+              to="/terapia-pareja-mar-del-plata"
               className="group p-8 bg-white rounded-3xl border border-sand/40 hover:border-olive/40 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -425,7 +425,7 @@ export default function ComoPedirAyudaPsicologiaMarDelPlata() {
 
             {/* Card 3: Familia */}
             <Link 
-              to="/terapia-mar-del-plata"
+              to="/terapia-familiar-mar-del-plata"
               className="group p-8 bg-white rounded-3xl border border-sand/40 hover:border-olive/40 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>

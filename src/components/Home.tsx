@@ -215,8 +215,12 @@ export default function Home() {
               te preocupa tu consumo
             </Link>
             ,{' '}
-            <Link to="/terapia-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
-              te preocupa un hijo, una pareja o alguien de tu familia
+            <Link to="/terapia-familiar-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
+              te preocupa un hijo o alguien de tu familia
+            </Link>
+            ,{' '}
+            <Link to="/terapia-pareja-mar-del-plata" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">
+              atravesás un conflicto de pareja
             </Link>
             ,{' '}
             <Link to="/asociacion" className="text-faro-gold hover:text-faro-ink font-medium underline underline-offset-4 decoration-faro-gold/30 transition-colors">

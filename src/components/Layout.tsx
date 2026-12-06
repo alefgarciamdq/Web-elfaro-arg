@@ -88,7 +88,8 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
     { name: 'Inicio', path: '/' },
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
     { name: 'Psicología', path: '/psicologo-mar-del-plata' },
-    { name: 'Terapia', path: '/terapia-mar-del-plata' },
+    { name: 'Familia', path: '/terapia-familiar-mar-del-plata' },
+    { name: 'Pareja', path: '/terapia-pareja-mar-del-plata' },
     { name: 'Voces', path: '/voces' },
     { name: 'Lecturas', path: '/lecturas' },
   ];
@@ -102,7 +103,8 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   const mobileServiceLinks = [
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
     { name: 'Psicología', path: '/psicologo-mar-del-plata' },
-    { name: 'Terapia', path: '/terapia-mar-del-plata' },
+    { name: 'Familia', path: '/terapia-familiar-mar-del-plata' },
+    { name: 'Pareja', path: '/terapia-pareja-mar-del-plata' },
     { name: 'Cómo pedir ayuda', path: '/como-pedir-ayuda-psicologia-mar-del-plata' },
   ];
 
@@ -501,7 +503,8 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 <li><Link to="/lecturas" className="hover:text-faro-gold transition-colors font-medium text-faro-ink">Lecturas del Faro</Link></li>
                 <li><Link to="/adicciones-mar-del-plata" className="hover:text-faro-gold transition-colors">Adicciones y consumos</Link></li>
                 <li><Link to="/psicologo-mar-del-plata" className="hover:text-faro-gold transition-colors">Psicoterapia individual y grupal</Link></li>
-                <li><Link to="/terapia-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia familiar y de pareja</Link></li>
+                <li><Link to="/terapia-familiar-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia familiar en Mar del Plata</Link></li>
+                <li><Link to="/terapia-pareja-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia de pareja en Mar del Plata</Link></li>
                 <li><Link to="/como-pedir-ayuda-psicologia-mar-del-plata" className="hover:text-faro-gold transition-colors">Cómo pedir ayuda</Link></li>
                 <li><Link to="/asociacion" className="hover:text-faro-gold transition-colors">Nuestros Orígenes</Link></li>
                 <li><Link to="/historia" className="hover:text-faro-gold transition-colors">Nuestra Historia</Link></li>

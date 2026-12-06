@@ -19,14 +19,17 @@ const getWhatsAppText = (pathname: string): string => {
 export default function Layout({ children }: { children?: React.ReactNode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isTerapiasOpen, setIsTerapiasOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const location = useLocation();
   const [isWhatsAppExpanded, setIsWhatsAppExpanded] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const terapiasRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setIsMenuOpen(false);
     setIsDropdownOpen(false);
+    setIsTerapiasOpen(false);
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
@@ -35,10 +38,14 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
       }
+      if (terapiasRef.current && !terapiasRef.current.contains(event.target as Node)) {
+        setIsTerapiasOpen(false);
+      }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsDropdownOpen(false);
+        setIsTerapiasOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -84,15 +91,23 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
     };
   }, [location.pathname, isWhatsAppExpanded]);
 
-  const desktopNavLinks = [
+  const desktopNavBeforeTerapias = [
     { name: 'Inicio', path: '/' },
     { name: 'Adicciones', path: '/adicciones-mar-del-plata' },
     { name: 'Psicología', path: '/psicologo-mar-del-plata' },
-    { name: 'Familia', path: '/terapia-familiar-mar-del-plata' },
-    { name: 'Pareja', path: '/terapia-pareja-mar-del-plata' },
+  ];
+
+  const terapiasSublinks = [
+    { name: 'Terapia familiar', path: '/terapia-familiar-mar-del-plata' },
+    { name: 'Terapia de pareja', path: '/terapia-pareja-mar-del-plata' },
+  ];
+
+  const desktopNavAfterTerapias = [
     { name: 'Voces', path: '/voces' },
     { name: 'Lecturas', path: '/lecturas' },
   ];
+
+  const isTerapiasActive = terapiasSublinks.some((link) => location.pathname === link.path);
 
   const elFaroSublinks = [
     { name: 'Nuestros orígenes', path: '/asociacion' },
@@ -179,11 +194,82 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 <Phone size={16} className="text-faro-gold group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="hidden xl:inline text-sm font-medium tracking-wide">+54 223 4921953</span>
               </a>
-              {desktopNavLinks.map((link) => (
+              {desktopNavBeforeTerapias.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-xs xl:text-sm tracking-wide uppercase transition-colors whitespace-nowrap ${
+                  className={`text-xs xl:text-sm tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 ${
+                    location.pathname === link.path
+                      ? 'text-faro-gold font-medium'
+                      : 'text-faro-ink/80 hover:text-faro-gold'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+
+              {/* Dropdown TERAPIAS (Familia y Pareja) */}
+              <div
+                ref={terapiasRef}
+                className="relative shrink-0"
+                onMouseEnter={() => setIsTerapiasOpen(true)}
+                onMouseLeave={() => setIsTerapiasOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setIsTerapiasOpen((prev) => !prev)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setIsTerapiasOpen((prev) => !prev);
+                    }
+                  }}
+                  aria-expanded={isTerapiasOpen}
+                  aria-haspopup="true"
+                  className={`text-xs xl:text-sm tracking-wide uppercase transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer py-2 ${
+                    isTerapiasActive
+                      ? 'text-faro-gold font-medium'
+                      : 'text-faro-ink/80 hover:text-faro-gold'
+                  }`}
+                >
+                  <span>Terapias</span>
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${isTerapiasOpen ? 'rotate-180 text-faro-gold' : ''}`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <div
+                  className={`absolute top-full left-1/2 -translate-x-1/2 w-52 py-2 rounded-2xl bg-faro-bg-alt/95 backdrop-blur-md border border-faro-olive/40 shadow-xl z-50 transition-all duration-150 ease-out motion-reduce:transition-none ${
+                    isTerapiasOpen
+                      ? 'opacity-100 translate-y-0 pointer-events-auto visible'
+                      : 'opacity-0 translate-y-1.5 pointer-events-none invisible'
+                  }`}
+                  aria-hidden={!isTerapiasOpen}
+                >
+                  {terapiasSublinks.map((sublink) => (
+                    <Link
+                      key={sublink.path}
+                      to={sublink.path}
+                      onClick={() => setIsTerapiasOpen(false)}
+                      className={`block px-4 py-2 text-xs xl:text-sm font-sans tracking-wide transition-colors ${
+                        location.pathname === sublink.path
+                          ? 'text-faro-gold font-semibold bg-faro-olive/20'
+                          : 'text-faro-ink/85 hover:text-faro-gold hover:bg-faro-olive/15'
+                      }`}
+                    >
+                      {sublink.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {desktopNavAfterTerapias.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`text-xs xl:text-sm tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 ${
                     location.pathname === link.path
                       ? 'text-faro-gold font-medium'
                       : 'text-faro-ink/80 hover:text-faro-gold'
@@ -267,7 +353,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
 
               <Link
                 to="/contacto"
-                className="bg-faro-gold text-faro-bg px-5 xl:px-6 py-2 xl:py-2.5 rounded-full text-xs xl:text-sm tracking-wide font-semibold uppercase hover:bg-faro-gold/90 transition-colors whitespace-nowrap shadow-md ml-1"
+                className="bg-faro-gold text-faro-bg px-4 xl:px-6 py-2 xl:py-2.5 rounded-full text-xs xl:text-sm tracking-wide font-semibold uppercase hover:bg-faro-gold/90 transition-colors whitespace-nowrap shadow-md ml-1 shrink-0"
               >
                 HABLEMOS
               </Link>
@@ -275,11 +361,14 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
 
             {/* Mobile/Tablet Menu Button */}
             <button
+              type="button"
               className="lg:hidden p-2 text-faro-ink"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-navigation-menu"
               aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -287,6 +376,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
 
       {/* Mobile Menu */}
       <div
+        id="mobile-navigation-menu"
         className={`fixed inset-0 z-40 bg-faro-bg-alt/95 backdrop-blur-md pt-24 pb-8 px-6 lg:hidden border-b border-faro-olive/30 flex flex-col items-center overflow-y-auto transition-all duration-200 ease-out motion-reduce:transition-none ${
           isMenuOpen
             ? 'opacity-100 translate-y-0 pointer-events-auto visible'

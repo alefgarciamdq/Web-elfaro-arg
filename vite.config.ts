@@ -38,9 +38,6 @@ export default defineConfig(({mode}) => {
             if (id.includes('node_modules/lucide-react')) {
               return 'vendor-lucide';
             }
-            if (id.includes('src/data/blogPosts.ts')) {
-              return 'blog-posts-data';
-            }
           }
         }
       }

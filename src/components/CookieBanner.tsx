@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
+const SHOW_COOKIE_BANNER = false;
+
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!SHOW_COOKIE_BANNER) return;
     const consent = localStorage.getItem('cookie_consent');
     if (!consent) setVisible(true);
   }, []);
@@ -19,7 +22,7 @@ export default function CookieBanner() {
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!SHOW_COOKIE_BANNER || !visible) return null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[100] bg-faro-bg-alt border-t border-faro-olive/40 text-faro-ink px-6 py-5 shadow-2xl">

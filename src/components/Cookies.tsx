@@ -20,31 +20,31 @@ export default function Cookies() {
           
           <section>
             <p className="text-lg sm:text-xl text-[#DDD8CD] leading-relaxed font-light">
-              Este sitio web utiliza cookies y tecnologías similares para mejorar la experiencia del usuario y analizar el tráfico. A continuación, le explicamos qué son las cookies, cuáles utilizamos y cómo puede gestionarlas.
+              Actualmente este sitio web no utiliza herramientas de analítica, medición de tráfico ni cookies publicitarias. A continuación, le explicamos qué tecnologías de almacenamiento existen en el sitio y cómo se gestionan.
             </p>
           </section>
 
           <section className="pt-10 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-medium text-[#E7E0D3] mb-5 uppercase tracking-wider">1. ¿Qué son las cookies?</h2>
+            <h2 className="text-lg sm:text-xl font-medium text-[#E7E0D3] mb-5 uppercase tracking-wider">1. ¿Qué son las cookies y el almacenamiento local?</h2>
             <p>
-              Las cookies son pequeños archivos de texto que los sitios web almacenan en su dispositivo (ordenador, tableta, teléfono móvil) cuando los visita. Permiten recordar sus preferencias, facilitar la navegación y recopilar información estadística sobre el uso del sitio.
+              Las cookies y el almacenamiento local del navegador son mecanismos técnicos que los sitios web pueden emplear en su dispositivo (ordenador, tableta o teléfono móvil) para recordar preferencias técnicas o facilitar la navegación.
             </p>
           </section>
 
           <section className="pt-10 border-t border-white/10">
-            <h2 className="text-lg sm:text-xl font-medium text-[#E7E0D3] mb-5 uppercase tracking-wider">2. ¿Qué tecnologías utilizamos en este sitio?</h2>
+            <h2 className="text-lg sm:text-xl font-medium text-[#E7E0D3] mb-5 uppercase tracking-wider">2. ¿Qué tecnologías utiliza actualmente este sitio?</h2>
             <p className="mb-4">
-              En el sitio web de El Faro Argentina no se utilizan cookies publicitarias ni herramientas de rastreo comercial cruzado. Únicamente se emplean las siguientes tecnologías estrictamente vinculadas a la funcionalidad técnica y a la medición de uso:
+              En la configuración actual de El Faro Argentina no se cargan scripts de analítica, publicidad comportamental, remarketing ni rastreo comercial de terceros:
             </p>
             <ul className="list-disc pl-6 space-y-4">
               <li>
-                <strong className="font-medium text-[#F6F2EA]">Almacenamiento local técnico (localStorage):</strong> Empleamos el almacenamiento local del navegador para guardar el registro de confirmación del aviso de cookies (<code className="text-[#D4AF37] font-mono text-sm">cookie_consent</code>). Esta clave tiene como única finalidad recordar su preferencia para no reiterar el aviso en visitas sucesivas y no recopila datos personales ni información de navegación.
+                <strong className="font-medium text-[#F6F2EA]">Ausencia de analítica y cookies no esenciales:</strong> El sitio no activa herramientas de medición estadística ni instala cookies de seguimiento o publicidad.
               </li>
               <li>
-                <strong className="font-medium text-[#F6F2EA]">Medición técnica de interacción (Google Tag Manager):</strong> Contamos con una integración técnica para registrar eventos generales de uso (como clics en enlaces directos de WhatsApp o confirmación técnica de recepción de consultas por formulario). Esta medición opera de manera agregada para garantizar la estabilidad del servicio y no se vincula a perfiles individuales ni a fines comerciales.
+                <strong className="font-medium text-[#F6F2EA]">Almacenamiento local técnico (localStorage):</strong> El código del sitio contempla únicamente la clave técnica <code className="text-[#D4AF37] font-mono text-sm">cookie_consent</code> para recordar una eventual preferencia de consentimiento sin recopilar datos personales ni historial de navegación; mientras no haya analítica activa, el aviso interactivo permanece desactivado.
               </li>
               <li>
-                <strong className="font-medium text-[#F6F2EA]">Ausencia de cookies publicitarias o de terceros:</strong> Este sitio web no utiliza cookies de publicidad comportamental, no realiza remarketing ni comercializa espacios publicitarios o datos con terceros.
+                <strong className="font-medium text-[#F6F2EA]">Proveedores técnicos de entrega:</strong> La infraestructura de alojamiento (Vercel) y entrega de imágenes (Cloudinary) sirve los recursos estáticos del sitio web sin fines publicitarios propios del responsable.
               </li>
             </ul>
           </section>
@@ -68,7 +68,7 @@ export default function Cookies() {
           <section className="pt-10 border-t border-white/10">
             <h2 className="text-lg sm:text-xl font-medium text-[#E7E0D3] mb-5 uppercase tracking-wider">4. Actualización de la política de cookies</h2>
             <p>
-              Es posible que actualicemos la Política de Cookies de nuestro sitio web, por ello le recomendamos revisar esta política cada vez que acceda a nuestro sitio web con el objetivo de estar adecuadamente informado sobre cómo y para qué usamos las cookies.
+              Cualquier futura incorporación de herramientas de analítica o medición requerirá actualizar previamente esta Política de Cookies y habilitar el mecanismo de consentimiento correspondiente antes de su carga. Le recomendamos revisar esta política periódicamente para mantenerse informado sobre cualquier cambio.
             </p>
           </section>
 

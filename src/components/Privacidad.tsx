@@ -46,8 +46,8 @@ export default function Privacidad() {
             <ul className="list-disc pl-6 space-y-3">
               <li><strong className="font-medium text-[#F6F2EA]">Formulario de contacto:</strong> Nombre, país de procedencia, dirección de correo electrónico, mensaje y constancia de aceptación de esta política.</li>
               <li><strong className="font-medium text-[#F6F2EA]">Canales directos (WhatsApp y teléfono):</strong> Número telefónico de origen y la información que el usuario decida voluntariamente facilitar para coordinar una entrevista.</li>
-              <li><strong className="font-medium text-[#F6F2EA]">Almacenamiento local (localStorage):</strong> Registro técnico de la preferencia del usuario sobre el aviso de cookies para no reiterarlo innecesariamente.</li>
-              <li><strong className="font-medium text-[#F6F2EA]">Medición técnica (Google Tag Manager):</strong> Registro de eventos técnicos agregados de interacción (como clics a canales de contacto o confirmación de envío de formulario). No se realiza perfilado comercial, publicidad personalizada ni venta de datos.</li>
+              <li><strong className="font-medium text-[#F6F2EA]">Almacenamiento local (localStorage):</strong> Clave técnica prevista únicamente para recordar una eventual preferencia de consentimiento; mientras no haya herramientas de analítica activas, el aviso interactivo permanece desactivado.</li>
+              <li><strong className="font-medium text-[#F6F2EA]">Analítica y seguimiento publicitario:</strong> Actualmente no se utilizan herramientas de analítica web, medición de tráfico ni seguimiento publicitario. No se realiza perfilado comercial, publicidad personalizada ni venta de datos.</li>
             </ul>
           </section>
 
@@ -100,8 +100,11 @@ export default function Privacidad() {
             <p className="mb-4">
               Asociación Civil Arco Baleno no vende, alquila ni cede datos personales a terceros.
             </p>
-            <p>
+            <p className="mb-4">
               Para el envío y recepción técnica del formulario web se utiliza la plataforma Formspree como procesador técnico de correo. Los datos procesados por este medio se transfieren de manera segura mediante protocolos cifrados (HTTPS) con la única finalidad de retransmitir el mensaje a la casilla de correo institucional de El Faro.
+            </p>
+            <p>
+              Adicionalmente, el sitio web utiliza Vercel como proveedor técnico de alojamiento y distribución de páginas estáticas, y Cloudinary para el alojamiento y entrega técnica de imágenes.
             </p>
           </section>
 

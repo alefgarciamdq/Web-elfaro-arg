@@ -520,6 +520,9 @@ export default function Home() {
           <img
             src="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto,w_1600/v1779830117/mifaro/Psicoterapia-valencia_ZKDPV1y3.png"
             alt="Espacio de acompañamiento humanista en Mar del Plata"
+            width={1600}
+            height={900}
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity"
             referrerPolicy="no-referrer"
             loading="lazy"

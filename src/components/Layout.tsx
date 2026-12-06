@@ -143,7 +143,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 lg:gap-12">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-3 sm:gap-4 group shrink-0 lg:mr-8">
+            <Link to="/" className="flex items-center gap-3 sm:gap-4 group shrink-0 lg:mr-4 xl:mr-8">
               {!logoError ? (
                 <img 
                   src="https://res.cloudinary.com/dwv5ehc6e/image/upload/f_auto,q_auto/v1779830147/mifaro/IMG-0990_mgVHpGR8.jpg" 
@@ -168,14 +168,16 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center ml-auto gap-3 xl:gap-6">
+            <nav aria-label="Navegación principal" className="hidden lg:flex items-center ml-auto gap-2.5 xl:gap-5">
               <a 
                 href="tel:+542234921953" 
                 onClick={() => trackPhoneClick('header', '+542234921953')}
-                className="flex items-center gap-2 text-faro-ink hover:text-faro-gold transition-colors group mr-2 xl:mr-4 shrink-0 whitespace-nowrap"
+                aria-label="Llamar al +54 223 4921953"
+                title="+54 223 4921953"
+                className="flex items-center gap-2 text-faro-ink hover:text-faro-gold transition-colors group mr-1 xl:mr-3 shrink-0 whitespace-nowrap"
               >
-                <Phone size={16} className="text-faro-gold group-hover:scale-110 transition-transform" />
-                <span className="text-xs xl:text-sm font-medium tracking-wide">+54 223 4921953</span>
+                <Phone size={16} className="text-faro-gold group-hover:scale-110 transition-transform" aria-hidden="true" />
+                <span className="hidden xl:inline text-sm font-medium tracking-wide">+54 223 4921953</span>
               </a>
               {desktopNavLinks.map((link) => (
                 <Link

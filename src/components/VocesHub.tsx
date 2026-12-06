@@ -1,8 +1,8 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, HeartHandshake, Camera } from 'lucide-react';
 import { Head } from 'vite-react-ssg';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import JsonLd from './JsonLd';
 import { SITE_URL } from '../config/site';
 
@@ -67,10 +67,14 @@ const stories: VoiceStoryItem[] = [
 ];
 
 export default function VocesHub() {
-  const shouldReduceMotion = useReducedMotion();
+  const [shouldReduceMotion, setShouldReduceMotion] = useState(false);
   const publishedStories = stories.filter(s => s.status === 'published');
   const heroRef = useRef<HTMLElement>(null);
   const parallaxLayerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setShouldReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
 
   const animFadeUp: Variants = {
     hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
@@ -179,65 +183,6 @@ export default function VocesHub() {
 
   return (
     <div className="bg-[#141915] min-h-screen text-[#C8C4BA] selection:bg-[#C2A675]/30 selection:text-[#F6F2EA]">
-      {/* Estilos encapsulados para la entrada y movimiento ambiental orgánico del hero */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes heroCollageEntrance {
-          0% {
-            opacity: 0;
-            transform: scale(1.025);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1.002);
-          }
-        }
-
-        @keyframes heroCollageAmbient {
-          0% {
-            transform: scale(1.002) translate3d(0, 0, 0);
-          }
-          50% {
-            transform: scale(1.014) translate3d(-2px, -1.5px, 0);
-          }
-          100% {
-            transform: scale(1.002) translate3d(0, 0, 0);
-          }
-        }
-
-        .hero-collage-motion {
-          width: 100%;
-          height: 100%;
-          will-change: transform, opacity;
-          transform-origin: center center;
-          animation: 
-            heroCollageEntrance 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-            heroCollageAmbient 18s ease-in-out 1.8s infinite alternate;
-        }
-
-        @media (max-width: 767px) {
-          .hero-collage-motion {
-            animation: heroCollageMobileFade 1.6s ease-out forwards !important;
-            transform: scale(1) !important;
-          }
-          @keyframes heroCollageMobileFade {
-            0% {
-              opacity: 0;
-            }
-            100% {
-              opacity: 1;
-            }
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .hero-collage-motion {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
-          }
-        }
-      `}} />
-
       <Head>
         <title>Las Voces del Faro | Historias de salud mental y adicciones</title>
         <meta 

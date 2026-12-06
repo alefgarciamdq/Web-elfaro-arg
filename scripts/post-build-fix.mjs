@@ -25,12 +25,24 @@ function walkAndFix(dir) {
         // Move it to the <head>, just before the app script or after GTM
         // We insert it at the beginning of <head> to be sure
         html = html.replace('<head>', `<head>\n    ${hashScript}`);
-        
-        writeFileSync(filePath, html, 'utf-8');
-        console.log(`Fixed hash placement in: ${filePath}`);
       } else {
         console.warn(`Hash script not found in: ${filePath}`);
       }
+
+      // Deduplicate identical <link rel="stylesheet" ...> tags injected by SSG + beasties
+      const seenStylesheets = new Set();
+      html = html.replace(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi, (tag) => {
+        const hrefMatch = tag.match(/href=["']([^"']+)["']/i);
+        const key = hrefMatch ? hrefMatch[1] : tag;
+        if (seenStylesheets.has(key)) {
+          return '';
+        }
+        seenStylesheets.add(key);
+        return tag;
+      });
+
+      writeFileSync(filePath, html, 'utf-8');
+      console.log(`Processed SSG HTML: ${filePath}`);
     }
   }
 }

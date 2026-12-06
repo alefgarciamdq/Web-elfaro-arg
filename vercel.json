@@ -15,15 +15,6 @@
   },
   "headers": [
     {
-      "source": "/cita",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/(.*).html",
       "headers": [
         {

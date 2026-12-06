@@ -50,6 +50,41 @@ export const routes: RouteObject[] = [
         }
       },
       {
+        path: 'espacios-terapeuticos-mar-del-plata',
+        lazy: async () => {
+          const { default: EspaciosTerapeuticosMarDelPlata } = await import('./components/EspaciosTerapeuticosMarDelPlata');
+          return { Component: EspaciosTerapeuticosMarDelPlata };
+        }
+      },
+      {
+        path: 'psicodrama-mar-del-plata',
+        lazy: async () => {
+          const { default: PsicodramaMarDelPlata } = await import('./components/PsicodramaMarDelPlata');
+          return { Component: PsicodramaMarDelPlata };
+        }
+      },
+      {
+        path: 'bonding-mar-del-plata',
+        lazy: async () => {
+          const { default: BondingMarDelPlata } = await import('./components/BondingMarDelPlata');
+          return { Component: BondingMarDelPlata };
+        }
+      },
+      {
+        path: 'terapia-grupal-mar-del-plata',
+        lazy: async () => {
+          const { default: TerapiaGrupalMarDelPlata } = await import('./components/TerapiaGrupalMarDelPlata');
+          return { Component: TerapiaGrupalMarDelPlata };
+        }
+      },
+      {
+        path: 'talleres-terapeuticos-mar-del-plata',
+        lazy: async () => {
+          const { default: TalleresTerapeuticosMarDelPlata } = await import('./components/TalleresTerapeuticosMarDelPlata');
+          return { Component: TalleresTerapeuticosMarDelPlata };
+        }
+      },
+      {
         path: 'asociacion',
         lazy: async () => {
           const { default: Asociacion } = await import('./components/Asociacion');

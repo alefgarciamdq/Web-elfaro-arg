@@ -110,9 +110,22 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
   const isTerapiasActive = terapiasSublinks.some((link) => location.pathname === link.path);
 
   const elFaroSublinks = [
+    { name: 'Espacios terapéuticos', path: '/espacios-terapeuticos-mar-del-plata' },
+    { name: 'Terapia grupal', path: '/terapia-grupal-mar-del-plata' },
+    { name: 'Psicodrama', path: '/psicodrama-mar-del-plata' },
+    { name: 'Bonding Therapy', path: '/bonding-mar-del-plata' },
+    { name: 'Talleres terapéuticos', path: '/talleres-terapeuticos-mar-del-plata' },
     { name: 'Nuestros orígenes', path: '/asociacion' },
     { name: 'Historia', path: '/historia' },
     { name: 'Quiénes lo hacemos', path: '/quienes-lo-hacemos' },
+  ];
+
+  const espaciosSublinks = [
+    { name: 'Espacios terapéuticos', path: '/espacios-terapeuticos-mar-del-plata' },
+    { name: 'Terapia grupal', path: '/terapia-grupal-mar-del-plata' },
+    { name: 'Psicodrama', path: '/psicodrama-mar-del-plata' },
+    { name: 'Bonding Therapy', path: '/bonding-mar-del-plata' },
+    { name: 'Talleres terapéuticos', path: '/talleres-terapeuticos-mar-del-plata' },
   ];
 
   const mobileServiceLinks = [
@@ -423,6 +436,24 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 </Link>
               ))}
             </div>
+
+            {/* Grupo Espacios terapéuticos en móvil */}
+            <div className="flex flex-col gap-1.5 items-center pt-1">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-faro-gold/90 font-sans font-semibold">
+                Espacios terapéuticos
+              </span>
+              {espaciosSublinks.map((sublink) => (
+                <Link
+                  key={sublink.path}
+                  to={sublink.path}
+                  className={`text-lg font-serif tracking-wide transition-colors ${
+                    location.pathname === sublink.path ? 'text-faro-gold font-medium' : 'text-faro-ink/90'
+                  }`}
+                >
+                  {sublink.name}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Separación visual */}
@@ -613,6 +644,11 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 <li><Link to="/psicologo-mar-del-plata" className="hover:text-faro-gold transition-colors">Psicoterapia individual y grupal</Link></li>
                 <li><Link to="/terapia-familiar-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia familiar en Mar del Plata</Link></li>
                 <li><Link to="/terapia-pareja-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia de pareja en Mar del Plata</Link></li>
+                <li><Link to="/espacios-terapeuticos-mar-del-plata" className="hover:text-faro-gold transition-colors">Espacios terapéuticos</Link></li>
+                <li><Link to="/terapia-grupal-mar-del-plata" className="hover:text-faro-gold transition-colors">Terapia grupal</Link></li>
+                <li><Link to="/psicodrama-mar-del-plata" className="hover:text-faro-gold transition-colors">Psicodrama</Link></li>
+                <li><Link to="/bonding-mar-del-plata" className="hover:text-faro-gold transition-colors">Bonding Therapy</Link></li>
+                <li><Link to="/talleres-terapeuticos-mar-del-plata" className="hover:text-faro-gold transition-colors">Talleres terapéuticos</Link></li>
                 <li><Link to="/como-pedir-ayuda-psicologia-mar-del-plata" className="hover:text-faro-gold transition-colors">Cómo pedir ayuda</Link></li>
                 <li><Link to="/asociacion" className="hover:text-faro-gold transition-colors">Nuestros Orígenes</Link></li>
                 <li><Link to="/historia" className="hover:text-faro-gold transition-colors">Nuestra Historia</Link></li>
